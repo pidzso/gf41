@@ -1,0 +1,2 @@
+type 0 REAL/4 frame=[0 1 2] order=[4 3 5 6] rational root [t=3/13]
+TALLY map[REAL/4:1]  lines 0..1  0.0s

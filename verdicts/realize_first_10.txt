@@ -1,0 +1,2 @@
+type 1431 REAL frame=[0 3 4] order=[7 9 1 2 6 5 8] G'(t)=(1)*s**2+(-52/17)*s**1+(-158/17)*s**0
+TALLY map[CERT-EQ:210 REAL:1 REJ-DEG:37 REJ-DEG/4:2167 REJ-NDZ:8]  lines 0..2423  5.4s

@@ -1,0 +1,1027 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Dir}{\mathcal{D}}
+\newcommand{\dir}{\operatorname{dir}}
+\newcommand{\Rat}{\mathcal{R}}
+
+\title{Point sets in which every direction contains three collinear points}
+\author{Bal\'azs Pej\'o\\[2pt] {\small CrySyS Lab, Budapest University of Technology and Economics, Budapest, Hungary}\\ {\small\texttt{pejo@crysys.hu}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ruzsa asked for finite planar point sets $P$, not all on a line, such that for any $x,y\in P$ some line parallel to $xy$ contains at least three points of $P$, and whether there are examples besides a triangle with its side midpoints and centroid and a regular pentagon with its diagonal crossings and centre, possibly an infinite family. We call such sets rich. We classify the rich sets with at most $11$ points: there are none with at most $6$ or with $8$ points, one affine class each with $7$, $9$ and $10$ points, and every $11$-point rich set is the pentagon set, a set over the cubic field of the plastic number, or a member of a one-parameter family, which contains uncountably many affine classes. We give nine rigid rich sets with up to $14$ points, each determined by its incidences and parallelisms up to affine maps and Galois conjugation, and classify the rich sets whose directions lie projectively among the axes of a regular $2m$-gon for $m\le18$ and $m=20,24$. Whether rich sets have bounded size remains open; its combinatorial model by allowable sequences is unbounded. Parts of the proofs are computer-assisted.
+\end{abstract}
+
+\noindent\textbf{Keywords:} directions determined by points, rich lines, slope problem, allowable sequences, Desargues configuration, computer-assisted proof.
+
+\noindent\textbf{MSC 2020:} 52C10 (primary); 52C30, 51A20 (secondary).
+
+\section{Introduction}\label{sec:intro}
+
+At the workshop Additive Combinatorics and Fourier Analysis at the Erd\H{o}s Center in Budapest in June 2024, Imre Ruzsa proposed the following question; it appears as Problems~16 and~27 of the problem booklet of the 5th GAPCOMB Workshop \cite{GAP24}. Problem~17 of the booklet asks for the sets in which all but a bounded number of pairs have the property; we do not address it. Let $P$ be a finite set of points in the plane, not all on a line, such that for every two points $x,y\in P$ there is a line parallel to the line $xy$ which contains three points of $P$. The booklet shows two such sets, a triangle with the midpoints of its sides and its centroid ($7$ points) and a regular pentagon with the five crossing points of its diagonals and its centre ($11$ points), and asks: ``Are there additional examples besides the ones depicted in the figure? An infinite family?'' \cite[Problem~27]{GAP24}.
+
+In words, a set of points determines a number of directions, the directions of the lines through two of its points, and the condition asks that each of these directions is carried by some line with three or more points of the set. For instance, in the $7$-point set the side of the triangle joining two vertices also contains the midpoint of that side, and the segment from a vertex to the midpoint of an adjacent side is parallel to the midline through the centroid, which holds three points. The condition is invariant under affine maps, so we count examples up to affine equivalence.
+
+\begin{definition}\label{def:rich}
+Let $P\subset\R^2$ be finite. The \emph{direction} of two distinct points $x,y$ is the line $\R(y-x)$ through the origin, and $\Dir(P)$ is the set of directions of pairs of points of $P$. A line is \emph{rich} if it contains at least three points of $P$, and a direction is rich if some rich line has that direction. $P$ is a \emph{rich set} if it is not contained in a line and every direction in $\Dir(P)$ is rich.
+\end{definition}
+
+Throughout, $\varphi=(1+\sqrt5)/2$, and $\bar\varphi=(1-\sqrt5)/2$ is its conjugate. We name rich sets by a letter and their number of points; Section~\ref{sec:examples} gives coordinates for all of them, and Figures~\ref{fig:small}--\ref{fig:large} show them.
+\begin{itemize}
+\item $S_7$: a triangle, the midpoints of its sides and its centroid.
+\item $S_{11}$: the vertices $v_k=(\cos\frac{2\pi k}5,\sin\frac{2\pi k}5)$, $k\in\Z/5$, of a regular pentagon, the points $w_k=-\varphi^{-2}v_k$ (the crossing point of two diagonals opposite to $v_k$), and the centre $O$.
+\item $E_9=S_{11}\setminus\{v_0,w_0\}$, and $E_{10}$, $C_{11}$, $E_{12}$, $X_{12}$, $X_{13}$, $Y_{14}$ of Section~\ref{sec:examples}.
+\item The family $\cF$: for a root $\phi$ of $x^2=x+1$ and a real $s\notin\{0,1,\phi^2,-\phi\}$ (we call such $s$ \emph{admissible}),
+\begin{equation}\label{eq:family}
+\begin{gathered}
+F_\phi(s)=\{O\}\cup Q_\phi(s)\cup(-\phi^2)\,Q_\phi(s),\\
+Q_\phi(s)=\Bigl\{(1,0),\ (0,1),\ \frac{(1-s,s)}{-\phi^2},\ \frac{(1-s,-\phi s)}{s-\phi^2},\ \frac{(\phi(1-s),-s)}{s+\phi}\Bigr\}.
+\end{gathered}
+\end{equation}
+We write $F(s)=F_\varphi(s)$ and $\bar F(s)=F_{\bar\varphi}(s)$ (the Galois conjugate family); every $\bar F(s)$ is affinely equivalent to some $F(s')$ (Lemma~\ref{lem:conj}).
+\end{itemize}
+
+\subsection{Results}
+
+\begin{mainthm}\label{thm:small}
+Let $P$ be a rich set with $n\le 11$ points. Then $n\in\{7,9,10,11\}$, and
+\begin{enumerate}
+\item[(a)] if $n=7$, $P$ is affinely equivalent to $S_7$;
+\item[(b)] if $n=9$, $P$ is affinely equivalent to $E_9$;
+\item[(c)] if $n=10$, $P$ is affinely equivalent to $E_{10}$, whose coordinates lie in $\Q(\sqrt2)$;
+\item[(d)] if $n=11$, $P$ is affinely equivalent to $S_{11}$, to $C_{11}$, or to $F(s)$ for an admissible $s$.
+\end{enumerate}
+The set $C_{11}$ has coordinates in the cubic field $\Q(\rho)$, $\rho^3=\rho+1$, generated by the plastic number, and has $11$ directions, eight rich lines with three points and three with four. Every $F(s)$ has $14$ or $15$ directions; it has $14$ for exactly $25$ admissible values of $s$, and these $25$ sets form exactly three affine classes, those of $F(1/2)$, $F(2)$ and $F(-1-\sqrt5)$.
+\end{mainthm}
+
+The statements for $n\le 8$ have proofs by hand that use Ungar's theorem on the number of directions \cite{Ung82}. The cases $n=9,10,11$ are computer-assisted: an exhaustive enumeration of combinatorial types followed by an exact decision of their realizability (Section~\ref{sec:comp}). The identification of the one type with a positive-dimensional realization space with $\cF$ is by hand (Proposition~\ref{prop:typeF}).
+
+\begin{mainthm}\label{thm:family}
+Let $\phi$ be a root of $x^2=x+1$ and $s$ admissible.
+\begin{enumerate}
+\item[(a)] $F_\phi(s)$ is a rich set of $11$ points. It has fifteen collinear triples: the five triples $\{O,q,-\phi^2q\}$, $q\in Q_\phi(s)$, and the ten triples of Table~\ref{tab:design}. For $\phi=\varphi$ and all but finitely many $s$ these are its only rich lines and $F(s)$ has $15$ directions.
+\item[(b)] Conversely, let $Q$ be a set of five vectors, no two parallel, and $\lambda\ne0,1$ such that the ten triples of Table~\ref{tab:design} are collinear in $\{O\}\cup Q\cup\lambda Q$. Then $\lambda=-\phi^2$ for a root $\phi$ of $x^2=x+1$, and a linear map takes $\{O\}\cup Q\cup\lambda Q$ to $F_\phi(s)$ for an admissible $s$.
+\item[(c)] The sets $F(s)$, $s$ admissible, fall into uncountably many affine classes, and the sets $F(s)$, $s\in\Q\setminus\{0,1\}$, which have coordinates in $\Q(\sqrt5)$, into infinitely many.
+\item[(d)] A point $x\notin F(s)$ such that $F(s)\cup\{x\}$ is rich exists only for the five values $s\in\{\frac12,\varphi,\bar\varphi,3+\sqrt5,-2-\sqrt5\}$, for which $F(s)$ is affinely equivalent to $F(1/2)$; then $x$ is unique and $F(s)\cup\{x\}$ is affinely equivalent to $E_{12}$.
+\end{enumerate}
+\end{mainthm}
+
+Theorem~\ref{thm:family}(a)--(c) is proved by hand, except that the last sentence of (a) uses an exact computation; (d) is computer-assisted. Thus the answer to ``An infinite family?'' is yes in the sense of infinitely many affinely inequivalent examples, but every member of $\cF$ has $11$ points.
+
+The family has a structure that explains it. The sets $S_7$, $E_9$, $S_{11}$ and $F_\phi(s)$ are all of the shape $\{O\}\cup Q\cup\lambda Q$, a centre with a set $Q$ and its homothetic image. For this shape collinearity is linear in the determinants $\det(q_i,q_j)$ (Lemma~\ref{lem:collin}), and in all four the rich lines alone, without any parallelism condition, cover enough pairs to force the property; we call such sets tight (Definition~\ref{def:tight}).
+
+\begin{mainthm}\label{thm:tight}
+Let $P=\{O\}\cup Q\cup\lambda Q$ be tight with $|Q|=k$, no two vectors of $Q$ parallel and $\lambda\ne0,1$. If $k=3$, $P$ is affinely $S_7$ and $\lambda\in\{-2,-\frac12\}$; if $k=4$, $P$ is affinely $E_9$; if $k=5$, $P$ is affinely $S_{11}$ or a member of $\cF$; in the last two cases $\lambda\in\{-\varphi^2,-\varphi^{-2}\}$. There is no such $P$ with $k=6$, even over $\mathbb C$. The ten non-radial rich lines of a member of $\cF$ form the Desargues configuration, and the five pairs $\{q,\lambda q\}$ form a perfect matching of the Petersen graph of its non-collinear pairs.
+\end{mainthm}
+
+The cases $k\le 6$ rest on a complete enumeration of minimal tight designs ($2$, $28$, $2616$ and $4948344$ of them for $k=3,4,5,6$) and an exact decision of each.
+
+Besides $\cF$, every rich set we know is rigid: it is determined up to affine maps by its incidences and parallelisms.
+
+\begin{mainthm}\label{thm:rigid}
+The sets $S_7$, $E_9$, $E_{10}$, $S_{11}$, $C_{11}$, $E_{12}$, $X_{12}$, $X_{13}$ and $Y_{14}$ are rich, with the data of Table~\ref{tab:rigid}. Each is, up to affine maps and Galois conjugation, the unique realization of its type, and is obtained by a construction with ruler and parallels from one parameter $t$ which must be a root of an irreducible polynomial of degree equal to the degree of the field of the set. $C_{11}$ admits no rich extension by one or two points. $X_{13}$ determines $12$ directions, the least number possible for $13$ points.
+\end{mainthm}
+
+The data of Table~\ref{tab:rigid}, the uniqueness and the statement on extensions of $C_{11}$ are computer-assisted.
+
+$Y_{14}$ is the largest rich set we know. A set of $n$ points not on a line determines at least $2\lfloor n/2\rfloor$ directions \cite{Ung82}, and sets with an odd number $n$ of points that attain this bound are called direction-critical. Fern\'andez-Merchant and H\"am\"al\"ainen report that the catalogue of Jamison and Hill \cite{JH83} contains $102$ sporadic odd-critical configurations, of which only four are not centrally symmetric \cite[Section~4 and Figure~2]{FH23}; none of these four has $13$ points, and $X_{13}$ is not centrally symmetric. The four infinite families of direction-critical sets described there are centrally symmetric as well, so $X_{13}$ belongs to none of them and is not one of these four configurations.
+
+Five of the rigid sets have directions which, after a projective map of the line at infinity, are axes of symmetry of a regular polygon. Let $\Dir_{2m}$ be the set of the $2m$ directions at angles $j\pi/(2m)$, $j=0,\dots,2m-1$: the axes of symmetry of a regular $2m$-gon.
+
+\begin{mainthm}\label{thm:polygonal}
+Let $m\ge2$ and let $P$ be a rich set such that a linear map takes $\Dir(P)$ into $\Dir_{2m}$. Then $|P|\le 2m+1$, and $P$ is affinely equivalent to a subset of an explicit set of $2+(2m-1)(2m-2)$ points. For $m\le18$ and for $m=20,24$, $P$ is affinely equivalent to $S_7$ (possible exactly when $3\mid m$), to $S_{11}$ or $E_9$ (exactly when $5\mid m$), or to $X_{12}$ or $X_{13}$ (exactly when $6\mid m$).
+\end{mainthm}
+
+The bound $|P|\le 2m+1$ and the reduction to a finite set are proved by hand; the lists are computer-assisted.
+
+Whether rich sets have bounded size is open. The natural combinatorial model of a planar point set seen through its directions is its allowable sequence (Goodman and Pollack \cite{GP80}, Section~\ref{sec:prelim}); in it, richness says that every move reverses a block of at least three elements. This model does not bound the size.
+
+\begin{mainthm}\label{thm:relax}\leavevmode
+\begin{enumerate}
+\item[(a)] For every odd $m\ge3$ there is an allowable sequence $\Psi_m$ on $2m+1$ elements with $2m$ moves, each of which reverses exactly one block of length $3$; $\Psi_3$ is the allowable sequence of $S_7$.
+\item[(b)] For odd $m\ge5$, $\Psi_m$ is not the allowable sequence of any point set.
+\item[(c)] If $P$ is rich and $L$ is a line with $b$ points of $P$ off $L$, then $|P|\le b+\binom b2$.
+\end{enumerate}
+\end{mainthm}
+
+By (a), no argument that uses only the allowable sequence of a rich set, such as Ungar's bound, can bound its size; (b) shows that the natural pseudo-examples are not realizable, by an affine argument.
+
+\subsection{Relation to earlier work}
+
+To our knowledge the property has not been studied before. The neighbouring classical topic is the slope problem: how few directions $n$ points not all on a line can determine. Scott proved a lower bound of order $\sqrt{2n}$ and conjectured $2\lfloor n/2\rfloor$ \cite{Sco70}; Ungar proved the conjecture for all $n$, using allowable sequences \cite{Ung82}. Jamison studied the direction-critical sets \cite{Jam84} (see \cite[Section~1]{FH23} for an account of this history), Jamison and Hill catalogued the sporadic ones \cite{JH83}, and Fern\'andez-Merchant and H\"am\"al\"ainen proved Jamison's conjecture on large critical sets for centrally symmetric sets in noncentral general position \cite{FH23}; Pilatte determined the sets of $n\ge7$ points, no three collinear, with $n+1$ directions \cite{Pil20}. Rich sets point the other way: every pair must lie in the direction of a line with three points, so rich sets have many collinear triples. They need not be critical: $E_9$ has $9$ directions and $E_{10}$ has $11$, while the bound is $8$ and $10$. Of Ruzsa's two examples, $S_7$ and $S_{11}$ are both direction-critical and both among the four sporadic critical sets that are not centrally symmetric \cite[Figure~2]{FH23}.
+
+\subsection{Methods}
+
+The hand proofs for $n\le8$ combine Ungar's bound and, at $n=7$, the Sylvester--Gallai theorem with counting of pairs on rich lines; at $n=7$ and $n=8$ the counting leaves the Fano plane minus a line and an $(8_3)$ configuration, which coordinates settle. The computer-assisted classification for $9\le n\le11$ uses the reduction of a point set to its allowable sequence: rotating a direction of projection through $180^\circ$ reverses the order of the points in moves, one for each direction, and richness says that each move reverses a block of length at least $3$. We enumerate all such sequences, group them into incidence types, and decide for each type whether it is realized by real points, by a construction with ruler and parallels from a frame and one parameter (two for a few types) and exact algebra. Separately written programs reproduce the counts and the verdicts. The family $\cF$ is analysed by hand through the linearity of collinearity in the determinants of $Q$. The polygonal classification reduces, by Ungar's bound and the Sylvester--Gallai theorem, to a finite search for each $m$. The pseudo-examples $\Psi_m$ come from rounding the directions of a regular $2m$-gon with its centre and slightly moved vertices.
+
+The rest of the paper is organized as follows. Section~\ref{sec:prelim} collects tools. Section~\ref{sec:small} proves the cases $n\le8$, Section~\ref{sec:family} treats the shape $\{O\}\cup Q\cup\lambda Q$ and proves Theorems~\ref{thm:family} and~\ref{thm:tight}, Section~\ref{sec:eleven} completes Theorem~\ref{thm:small}, Section~\ref{sec:examples} describes the rigid examples, Section~\ref{sec:polygonal} the polygonal ones, Section~\ref{sec:relax} the allowable sequences $\Psi_m$, Section~\ref{sec:comp} the computations and Section~\ref{sec:open} open questions.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=4.200]
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (0.5000,0.8660);
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (0.7500,0.4330);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.5000,0.8660);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.2500,0.4330);
+\draw[gray!70, line width=0.4pt] (0.5000,0.8660) -- (0.5000,0.0000);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.8660) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.2500,0.4330) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.7500,0.4330) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.2887) {};
+
+\end{tikzpicture}\\[2pt]{\small $S_7$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=2.208]
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (-0.8090,-0.5878);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (0.3090,-0.9511);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (-0.1180,-0.3633);
+\draw[gray!70, line width=0.4pt] (-0.8090,0.5878) -- (0.3090,-0.9511);
+\draw[gray!70, line width=0.4pt] (-0.8090,0.5878) -- (0.3090,0.2245);
+\draw[gray!70, line width=0.4pt] (0.3090,-0.2245) -- (-0.8090,0.5878);
+\draw[gray!70, line width=0.4pt] (0.3090,0.2245) -- (-0.8090,-0.5878);
+\draw[gray!70, line width=0.4pt] (-0.8090,-0.5878) -- (0.3090,-0.2245);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.3633) -- (0.3090,-0.9511);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,-0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,-0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,-0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,-0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+
+\end{tikzpicture}\\[2pt]{\small $E_9$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=0.870]
+\draw[gray!70, line width=0.4pt] (-2.4142,-2.4142) -- (1.0000,1.0000);
+\draw[gray!70, line width=0.4pt] (-1.0000,1.0000) -- (0.4142,-0.4142);
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (1.0000,2.4142);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (1.0000,2.4142);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-1.0000,1.0000);
+\draw[gray!70, line width=0.4pt] (-2.4142,-2.4142) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (-1.0000,1.0000) -- (1.0000,1.0000);
+\draw[gray!70, line width=0.4pt] (-2.4142,-2.4142) -- (1.0000,2.4142);
+\draw[gray!70, line width=0.4pt] (0.4142,-0.4142) -- (0.0000,1.0000);
+\draw[gray!70, line width=0.4pt] (0.4142,-0.4142) -- (1.0000,2.4142);
+\draw[gray!70, line width=0.4pt] (-2.4142,-2.4142) -- (0.7071,1.0000);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,1.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-1.0000,1.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.7071,1.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,2.4142) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-2.4142,-2.4142) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.4142,-0.4142) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.1716,0.4142) {};
+
+\end{tikzpicture}\\[2pt]{\small $E_{10}$}
+\end{minipage}\\[10pt]
+\begin{minipage}[b]{0.45\textwidth}\centering
+\begin{tikzpicture}[scale=2.208]
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.8090,0.5878);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.8090,-0.5878);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.3820,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (-0.8090,-0.5878);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (0.3090,-0.9511);
+\draw[gray!70, line width=0.4pt] (-0.1180,-0.3633) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (0.3090,-0.9511) -- (-0.8090,0.5878);
+\draw[gray!70, line width=0.4pt] (0.3090,-0.2245) -- (-0.8090,0.5878);
+\draw[gray!70, line width=0.4pt] (0.3090,0.2245) -- (-0.8090,-0.5878);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.3633) -- (0.3090,-0.9511);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,-0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,-0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.3820,-0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,-0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,-0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+
+\end{tikzpicture}\\[2pt]{\small $S_{11}$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.45\textwidth}\centering
+\begin{tikzpicture}[scale=0.768]
+\draw[gray!70, line width=0.4pt] (-0.3042,-0.3042) -- (0.7071,0.7071);
+\draw[gray!70, line width=0.4pt] (0.3042,-0.3042) -- (-0.7071,0.7071);
+\draw[gray!70, line width=0.4pt] (0.2296,-1.6438) -- (-0.5338,3.8214);
+\draw[gray!70, line width=0.4pt] (-0.2296,-1.6438) -- (0.5338,3.8214);
+\draw[gray!70, line width=0.4pt] (0.7071,0.7071) -- (-0.7071,0.7071);
+\draw[gray!70, line width=0.4pt] (0.7071,0.7071) -- (-0.2296,-1.6438);
+\draw[gray!70, line width=0.4pt] (-0.7071,0.7071) -- (0.2296,-1.6438);
+\draw[gray!70, line width=0.4pt] (-0.5338,3.8214) -- (-0.2296,-1.6438);
+\draw[gray!70, line width=0.4pt] (0.5338,3.8214) -- (-0.3042,-0.3042);
+\draw[gray!70, line width=0.4pt] (0.5338,3.8214) -- (0.2296,-1.6438);
+\draw[gray!70, line width=0.4pt] (-0.5338,3.8214) -- (0.3042,-0.3042);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.7071,0.7071) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.7071,0.7071) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.3042,-0.3042) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3042,-0.3042) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.2296,-1.6438) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2296,-1.6438) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.5338,3.8214) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5338,3.8214) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.0988,0.7071) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0988,0.7071) {};
+
+\end{tikzpicture}\\[2pt]{\small $C_{11}$ (turned by $45^\circ$)}
+\end{minipage}
+\caption{Rich sets with at most $11$ points, with their rich lines. $E_9$ is $S_{11}$ without a vertex and the opposite inner point; $C_{11}$ is drawn with its axis of symmetry vertical.}\label{fig:small}
+\end{figure}
+
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a finite $P$ and $x\ne y$ in $P$ we write $\dir(xy)\in\Dir(P)$. Affine bijections map lines to lines and parallel lines to parallel lines, so the image of a rich set under an affine bijection is rich. For distinct directions, rich lines realizing them are distinct; hence a rich set has at least $|\Dir(P)|$ rich lines, with pairwise distinct directions among them.
+
+\begin{theorem}[Ungar \cite{Ung82}]\label{thm:ungar}
+A set of $n$ points in the plane, not all on a line, determines at least $2\lfloor n/2\rfloor$ directions.
+\end{theorem}
+
+\begin{lemma}\label{lem:bigline}
+Let $L$ be a rich line of a finite set $P$ and $B=P\setminus L$. Every other rich line contains at least two points of $B$, and two such lines share no two points of $B$. Hence $P$ has at most $1+\binom{|B|}2$ rich lines.
+\end{lemma}
+
+\begin{proof}
+A line different from $L$ meets $L$ in at most one point, so a rich line $M\ne L$ has at least two points in $B$; two distinct lines share at most one point, so the pairs of $B$ on different rich lines are different.
+\end{proof}
+
+\paragraph{Allowable sequences.} Following Goodman and Pollack \cite{GP80,GP84}, an \emph{allowable sequence} on $n$ elements is a sequence of permutations of $\{1,\dots,n\}$, from the identity to its reverse, in which each permutation arises from the previous one by reversing one or more disjoint blocks of consecutive elements, and each pair of elements is reversed exactly once. The step from one permutation to the next is a \emph{move}.
+
+\begin{lemma}\label{lem:allowable}
+Let $P$ be a set of $n$ points with $N$ directions. Order $P$ by its projection to a unit vector $u(\theta)=(\cos\theta,\sin\theta)$, with $\theta_0$ chosen such that no two points have the same projection, and let $\theta$ run from $\theta_0$ to $\theta_0+\pi$. The successive orders form an allowable sequence with $N$ moves, one for each direction $d\in\Dir(P)$; the move of $d$ reverses exactly the sets $P\cap M$ for the lines $M$ of direction $d$ with $|P\cap M|\ge2$. Consequently $d$ is rich if and only if its move reverses a block of length at least $3$, and $P$ lies on a line if and only if some move reverses all $n$ elements. Numbering the points by the first order, the labels in each reversed block are increasing in the order before the move.
+\end{lemma}
+
+\begin{proof}
+The order changes only when $u(\theta)$ is orthogonal to some $d\in\Dir(P)$; at that angle the points with equal projection are the points of a line of direction $d$, they are consecutive in the order, and their order is reversed as $\theta$ passes. A pair $x,y$ is reversed exactly when $\theta$ passes the normal of $\dir(xy)$, once in a half-turn, and after a half-turn every projection has changed sign, so the order is reversed. The last statement holds because a pair is reversed only once, so no pair in a block has been reversed before.
+\end{proof}
+
+The \emph{type} of $P$ is the partition of its $\binom n2$ pairs into direction classes, together with the point sets $P\cap M$ of its lines with at least two points (the blocks); by Lemma~\ref{lem:allowable} it can be read off the allowable sequence. A \emph{realization} of a type on a labelled set is a set of distinct points in which the pairs of each class are parallel, pairs of different classes are not, and the points of each block are collinear.
+
+\paragraph{One-point extensions.} The following lemma is used several times.
+
+\begin{lemma}\label{lem:ext1}
+Let $X$ be a rich set and $x\notin X$. Then $X\cup\{x\}$ is rich if and only if $\dir(xp)\in\Dir(X)$ for every $p\in X$.
+\end{lemma}
+
+\begin{proof}
+If the condition holds, pairs inside $X$ keep their rich lines, and for $p\in X$ the direction $\dir(xp)$ is a direction of $X$, hence carried by a rich line of $X$. Conversely, a line of direction $\dir(xp)$ with three points of $X\cup\{x\}$ contains two points of $X$, so $\dir(xp)\in\Dir(X)$.
+\end{proof}
+
+\paragraph{Two affine invariants.} Let $P$ be a rich set and $a,b,c\in P$ not collinear. The \emph{field} $K(P)$ is the field generated over $\Q$ by the coordinates of the points of $P$ in the affine frame $(a;b-a,c-a)$. Coordinates in another frame of three points of $P$ are rational functions of these, and conversely, so $K(P)$ does not depend on the frame; an affine bijection preserves the coordinates in corresponding frames, so $K(P)$ is an affine invariant. The \emph{ratio set} of a finite set $X$ is
+\[
+\Rat(X)=\{\lambda\in\R:\ c-a=\lambda(b-a)\ \text{for pairwise distinct collinear}\ a,b,c\in X\}.
+\]
+An affine bijection maps collinear triples to collinear triples with the same $\lambda$, so $\Rat(X)$ is an affine invariant, and $|\Rat(X)|\le|X|(|X|-1)(|X|-2)$.
+
+\section{At most eight points}\label{sec:small}
+
+In this section $P$ is a rich set with $n$ points and $N$ directions, so $N\ge2\lfloor n/2\rfloor$ by Theorem~\ref{thm:ungar}, and $P$ has at least $N$ rich lines.
+
+\begin{theorem}\label{thm:le6}
+No rich set has at most $6$ points.
+\end{theorem}
+
+\begin{proof}
+For $n\le2$ the set is collinear, and three points not on a line have no rich line. Let $4\le n\le6$; then $N\ge4$, and $N\ge6$ if $n=6$. A rich line with at least $4$ points leaves $|B|\le2$, so by Lemma~\ref{lem:bigline} there are at most $1+1=2$ rich lines. Otherwise all rich lines have $3$ points and cover disjoint sets of pairs, so there are at most $\lfloor\binom n2/3\rfloor=2,3,5$ of them for $n=4,5,6$, fewer than $N$.
+\end{proof}
+
+\begin{theorem}\label{thm:seven}
+Every rich set with $7$ points is affinely equivalent to $S_7$.
+\end{theorem}
+
+\begin{proof}
+Here $N\ge6$. A rich line with at least $4$ points leaves $|B|\le3$ and at most $1+3=4$ rich lines. So all rich lines have three points. Their pairs are disjoint, so there are at most seven of them. If there were seven, every pair would lie on a rich line, against the Sylvester--Gallai theorem (proved at the start of Section~\ref{sec:polygonal}). So there are exactly six rich lines.
+
+They cover $18$ pairs and leave $3$. A point on $j$ rich lines is in $6-2j$ uncovered pairs, an even number, so the three uncovered pairs form a triangle $uvw$. Adding the line $uvw$ gives a Steiner triple system on $7$ points, hence a Fano plane, so the rich lines are the Fano plane minus the line $uvw$: each contains one of $u,v,w$ and two of the four other points $a,b,c,d$, no three of which are collinear, and with suitable names $u=ab\cap cd$, $v=ac\cap bd$, $w=ad\cap bc$.
+
+The pair $uv$ is on no rich line, so the line $uv$ is parallel to a rich line. That rich line does not pass through $u$ or $v$, since otherwise it would be the line $uv$; so it is $ad$ or $bc$. In the same way $uw$ is parallel to $ac$ or $bd$, and $vw$ to $ab$ or $cd$. The three rich lines so chosen, one from each of the pairs $\{ad,bc\}$, $\{ac,bd\}$, $\{ab,cd\}$, either pass through a common point of $\{a,b,c,d\}$ or join three of these points in pairs. A permutation of $a,b,c,d$ permutes $u,v,w$ and preserves the set of rich lines, so we may assume that they are $ad,bd,cd$ or $bc,ac,ab$.
+
+In the first case let $d$ be the origin. No two of the vectors $a,b,c$ are parallel, so they satisfy a relation $xa+yb+zc=0$ with $x,y,z\ne0$, unique up to a factor, and $u=pc$, $v=qb$, $w=ra$ with $p,q,r\ne0$. Since $uv\parallel ad$, the vector $pc-qb$ is a multiple of $a$, so $p/z=-q/y$. In the same way $uw\parallel bd$ gives $p/z=-r/x$ and $vw\parallel cd$ gives $q/y=-r/x$. Hence $p=q=r=0$, a contradiction.
+
+In the second case let $a=(0,0)$, $b=(1,0)$, $c=(0,1)$ and $u=(t,0)$. Then $uv\parallel bc$ gives $v=(0,t)$, and $uw\parallel ac$ and $vw\parallel ab$ give $w=(t,t)$; since $w$ is on $bc$, $t=\frac12$. So $u,v,w$ are the midpoints of the sides of the triangle $abc$, and $d$, which is on the lines $cu$ and $bv$, is its centroid. So $P$ is affinely $S_7$; conversely $S_7$ is rich (Table~\ref{tab:rigid}).
+\end{proof}
+
+\begin{theorem}\label{thm:eight}
+No rich set has $8$ points.
+\end{theorem}
+
+\begin{proof}
+Here $N\ge8$. A rich line with at least $4$ points leaves $|B|\le4$ and at most $1+6=7$ rich lines. So all rich lines have $3$ points; a point lies on at most $3$ of them (it has $7$ partners), so there are at most $8\cdot3/3=8$ rich lines, hence exactly $8$, with every point on exactly three of them. Each point is then collinear on rich lines with $6$ points and is not collinear in this way with exactly one point, its partner.
+
+We show that this incidence structure is unique and not realizable over $\R$. Let $A$ be a point, $H$ its partner, and $ABC$, $ADE$, $AFG$ the rich lines through $A$. The three rich lines through $H$ contain $B,\dots,G$, two each, and no two points of one line through $A$ (these two already share a line). Each of the classes $\{B,C\},\{D,E\},\{F,G\}$ therefore meets exactly two lines through $H$, so up to renaming these are $HBD$, $HCF$, $HEG$. The two remaining lines partition $\{B,\dots,G\}$ into two triples that contain none of the pairs used so far; these pairs form the hexagon $B\,C\,F\,G\,E\,D$, whose only two independent triples are $\{B,E,F\}$ and $\{C,D,G\}$. So the rich lines are
+\[
+ABC,\ ADE,\ AFG,\ HBD,\ HCF,\ HEG,\ BEF,\ CDG .
+\]
+No three of $B,D,F,G$ lie on one of these lines, and three collinear points of $P$ would lie on a rich line, so in a real realization we may take $B=[1{:}0{:}0]$, $D=[0{:}1{:}0]$, $F=[0{:}0{:}1]$, $G=[1{:}1{:}1]$. The lines $HBD$, $BEF$, $CDG$, $AFG$ give $H=[1{:}h{:}0]$, $E=[1{:}0{:}e]$, $C=[1{:}c{:}1]$, $A=[1{:}1{:}a]$. Collinearity of $ABC$, $ADE$, $HCF$ gives $ac=1$, $e=a$, $h=c$, and collinearity of $HEG$ gives $-e-h+he=0$, that is $a^2-a+1=0$, which has no real root.
+\end{proof}
+
+These are the cases $n\le8$ of Theorem~\ref{thm:small}. A further check, without Theorem~\ref{thm:ungar}, is described in Section~\ref{sec:comp}.
+
+\section{A centre and two homothetic copies}\label{sec:family}
+
+\subsection{The collinearity criterion}
+
+Let $Q=(q_1,\dots,q_k)$ be vectors in $\R^2$, $\lambda\notin\{0,1\}$, and
+\[
+P=\{O\}\cup\{a_1,\dots,a_k\}\cup\{b_1,\dots,b_k\},\qquad a_i=q_i,\quad b_i=\lambda q_i ,
+\]
+with $O$ the origin. Write $D_{ij}=\det(q_i,q_j)$ and $\mu=1/\lambda$. Throughout we assume $D_{ij}\ne0$ for $i\ne j$: the vectors $q_i$ are nonzero and pairwise non-parallel.
+
+\begin{lemma}\label{lem:shape}
+The $2k+1$ points of $P$ are distinct and not collinear (if $k\ge2$). The lines through $O$ that meet $P\setminus\{O\}$ are the $k$ \emph{radial} lines $\{O,a_i,b_i\}$, each with exactly three points, and $b_j-b_i=\lambda(a_j-a_i)$. Hence $P$ is rich if and only if for all $i\ne j$ the directions of $a_ia_j$ and of $a_ib_j$ are rich.
+\end{lemma}
+
+\begin{proof}
+The points $a_i,b_i$ lie on the line $\R q_i$ and these lines are distinct; on each, $O,a_i,b_i$ are distinct since $\lambda\ne0,1$. The pairs $Oa_i$, $Ob_i$, $a_ib_i$ lie on a radial line with three points. The pair $b_ib_j$ is parallel to $a_ia_j$, and $b_ia_j$ is the pair $a_jb_i$.
+\end{proof}
+
+\begin{lemma}[Collinearity criterion]\label{lem:collin}
+Let $i,j,l$ be distinct and $\sigma_i,\sigma_j,\sigma_l\in\{1,\lambda\}$. The points $\sigma_iq_i,\sigma_jq_j,\sigma_lq_l$ are collinear if and only if
+\begin{equation}\label{eq:collin}
+\frac{D_{ij}}{\sigma_l}+\frac{D_{jl}}{\sigma_i}+\frac{D_{li}}{\sigma_j}=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\det(\sigma_jq_j-\sigma_iq_i,\sigma_lq_l-\sigma_iq_i)=\sigma_j\sigma_lD_{jl}+\sigma_i\sigma_jD_{ij}+\sigma_i\sigma_lD_{li}$; divide by $\sigma_i\sigma_j\sigma_l$.
+\end{proof}
+
+So the condition that a prescribed list of signed triples be collinear is a system of linear equations in the vector $(D_{ij})$, with coefficients in $\{0,\pm1,\pm\mu\}$. The vector $(D_{ij})$ is the vector of Pl\"ucker coordinates of the plane spanned by the rows of the $2\times k$ matrix $Q$, so it lies on the Grassmannian $\mathrm{Gr}(2,k)$, and it determines $Q$ up to a linear map; linear maps fixing $O$ preserve the shape. A non-radial line contains at most one of $a_i,b_i$ for each $i$, since otherwise it would be the radial line.
+
+\begin{definition}\label{def:tight}
+A \emph{design} on $\{1,\dots,k\}$ is a set of signed lines: sets of at least three signed points $a_i$ or $b_i$ with distinct indices, two of which share at most one signed point. $P$ \emph{realizes} a design if the points of each of its signed lines are collinear. $P=\{O\}\cup Q\cup\lambda Q$ is \emph{tight} if every pair $\{a_i,b_j\}$, $i\ne j$, and for each $i<j$ one of the pairs $\{a_i,a_j\}$, $\{b_i,b_j\}$, lies on a rich line. A design is \emph{tight} if its signed lines cover every pair $\{a_i,b_j\}$, $i\ne j$, and for each $i<j$ one of the pairs $\{a_i,a_j\}$, $\{b_i,b_j\}$; it is \emph{minimal} if no proper subset of its lines is a tight design.
+\end{definition}
+
+By Lemma~\ref{lem:shape} a tight set is rich, with no condition of parallelism: the pair $\{a_i,a_j\}$ or $\{b_i,b_j\}$ not on a rich line is parallel to the other one, which is.
+
+\subsection{The design of the family}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rll@{\qquad}rll}
+\toprule
+& line & Desargues label & & line & Desargues label\\
+\midrule
+$L_1$ & $a_1\,a_2\,b_3$ & $\{2,4,5\}$ & $L_6$ & $a_3\,a_4\,b_2$ & $\{1,2,3\}$\\
+$L_2$ & $a_1\,a_4\,b_5$ & $\{1,2,4\}$ & $L_7$ & $a_3\,a_5\,b_1$ & $\{1,3,5\}$\\
+$L_3$ & $a_1\,b_2\,b_4$ & $\{2,3,4\}$ & $L_8$ & $a_4\,b_1\,b_3$ & $\{1,2,5\}$\\
+$L_4$ & $a_2\,a_5\,b_4$ & $\{3,4,5\}$ & $L_9$ & $a_5\,b_2\,b_3$ & $\{2,3,5\}$\\
+$L_5$ & $a_2\,b_1\,b_5$ & $\{1,4,5\}$ & $L_{10}$ & $a_3\,b_4\,b_5$ & $\{1,3,4\}$\\
+\bottomrule
+\end{tabular}
+\caption{The design $T_{\cF}$ of the family on $\{1,\dots,5\}$, and its identification with the Desargues configuration: the point $a_i$ or $b_i$ is the $2$-subset $\pi(a_i)$ or $\pi(b_i)$ of $\{1,\dots,5\}$ given by $\pi(a_1)=24$, $\pi(a_2)=45$, $\pi(a_3)=13$, $\pi(a_4)=12$, $\pi(a_5)=35$, $\pi(b_1)=15$, $\pi(b_2)=23$, $\pi(b_3)=25$, $\pi(b_4)=34$, $\pi(b_5)=14$, and a line is the $3$-subset containing its three points.}\label{tab:design}
+\end{table}
+
+Table~\ref{tab:design} lists the ten signed lines of the design $T_\cF$. Each line contains two signed points of one kind and one of the other; it covers two mixed pairs $\{a_i,b_j\}$ and one pure pair. The twenty mixed pairs and the ten unordered index pairs $\{i,j\}$ are each covered exactly once, so a realization of $T_\cF$ with $D_{ij}\ne0$ is tight, hence rich.
+
+In $F_\phi(s)$ of \eqref{eq:family} we number the vectors of $Q_\phi(s)$ in the order written there:
+\[
+q_1=(1,0),\quad q_2=(0,1),\quad q_3=-\phi^{-2}(1-s,s),\quad q_4=\frac{(1-s,-\phi s)}{s-\phi^2},\quad q_5=\frac{(\phi(1-s),-s)}{s+\phi},
+\]
+and $\lambda=-\phi^2$. Figure~\ref{fig:family} shows the member $F(1/3)$.
+
+\begin{proposition}\label{prop:design}
+Let $\lambda\notin\{0,1\}$, let $q_1,\dots,q_5$ be pairwise non-parallel nonzero vectors with $q_1=(1,0)$, $q_2=(0,1)$, and suppose $\{O\}\cup Q\cup\lambda Q$ realizes $T_\cF$. Define $s$ by $b_3=(1-s,s)$. Then $s\ne0,1$, $\lambda+s\ne0$, $s-1-\lambda\ne0$,
+\begin{equation}\label{eq:q45}
+q_3=\frac{(1-s,s)}{\lambda},\qquad q_4=\frac{(1-s,\,s(1+\lambda))}{\lambda+s},\qquad q_5=\frac{((1+\lambda)(s-1),\,-s)}{s-1-\lambda},
+\end{equation}
+and $\lambda^2+3\lambda+1=0$. Conversely, if $\lambda^2+3\lambda+1=0$ and $s\notin\{0,1,-\lambda,1+\lambda\}$, then \eqref{eq:q45} defines pairwise non-parallel nonzero vectors and $\{O\}\cup Q\cup\lambda Q$ realizes $T_\cF$.
+\end{proposition}
+
+\begin{proof}
+The line $L_1$ says that $b_3$ lies on the line $x+y=1$ through $a_1=(1,0)$ and $a_2=(0,1)$, so $b_3=(1-s,s)$ for a unique $s$, and $q_3=b_3/\lambda$. Since $q_3$ is not parallel to $q_1$ or $q_2$, $s\ne0,1$.
+
+Exchanging the indices $1,2$ and $4,5$ preserves $T_\cF$: it exchanges $L_6$ with $L_7$, $L_8$ with $L_9$, $L_3$ with $L_5$ and $L_2$ with $L_4$, and fixes $L_1$ and $L_{10}$. Together with the reflection $(x,y)\mapsto(y,x)$ it replaces $s$ by $1-s$, and it exchanges the formulas for $q_4$ and $q_5$ in \eqref{eq:q45}. We call this the symmetry.
+
+The point $a_4$ lies on $L_6$, the line through $a_3=q_3$ and $b_2=(0,\lambda)$, and on $L_8$, the line through $b_1=(\lambda,0)$ and $b_3=(1-s,s)$. These lines have the equations
+\[
+(s-\lambda^2)x-(1-s)y=-\lambda(1-s),\qquad sx-(1-s-\lambda)y=\lambda s,
+\]
+with determinant $-\lambda(\lambda-1)(\lambda+s)$. They are distinct, because a line containing $a_3$ and $b_3$ is the radial line $\R q_3$, which does not contain $b_2$. As they have the common point $a_4$, $\lambda+s\ne0$, and solving gives $a_4=q_4$ as in \eqref{eq:q45}. By the symmetry, $s-1-\lambda\ne0$ and $a_5=q_5$.
+
+The line $L_3=\{a_1,b_2,b_4\}$ then holds identically: $b_4=\lambda q_4$ lies on the line $x+y/\lambda=1$ through $a_1$ and $b_2$, since $\lambda(1-s)+s(1+\lambda)=\lambda+s$. By the symmetry $L_5$ holds too. For $L_2=\{a_1,a_4,b_5\}$ and $L_{10}=\{a_3,b_4,b_5\}$, expanding with \eqref{eq:q45} gives
+\[
+\det(a_4-a_1,b_5-a_1)=-\Delta,\quad \det(b_4-a_3,b_5-a_3)=-\lambda\Delta,\quad
+\Delta=\frac{s(s-1)(\lambda-1)(\lambda^2+3\lambda+1)}{(\lambda+s)(s-1-\lambda)} .
+\]
+Since $s\ne0,1$ and $\lambda\ne1$, these two lines, and by the symmetry $L_4$, hold exactly when $\lambda^2+3\lambda+1=0$.
+
+For the converse, the computation above shows that all ten lines hold when $\lambda^2+3\lambda+1=0$. The determinants of the vectors \eqref{eq:q45} are
+\[
+\begin{gathered}
+D_{12}=1,\quad D_{13}=\frac{s}{\lambda},\quad D_{14}=\frac{s(1+\lambda)}{\lambda+s},\quad D_{24}=\frac{s-1}{\lambda+s},\\
+D_{34}=-\frac{s(s-1)}{\lambda+s},\quad D_{45}=-\frac{\lambda(\lambda+2)s(s-1)}{(\lambda+s)(s-1-\lambda)},
+\end{gathered}
+\]
+and by the symmetry $D_{23}$, $D_{25}$, $D_{15}$, $D_{35}$ are, up to sign, $D_{13}$, $D_{14}$, $D_{24}$, $D_{34}$ with $1-s$ in place of $s$. A root of $\lambda^2+3\lambda+1$ is not $0$, $-1$ or $-2$, so all $D_{ij}$ are nonzero for $s\notin\{0,1,-\lambda,1+\lambda\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}(a),(b)]
+The roots of $\lambda^2+3\lambda+1$ are $-\varphi^2$ and $-\varphi^{-2}=-\bar\varphi^2$, so $\lambda=-\phi^2$ with $\phi^2=\phi+1$; then $-\lambda=\phi^2$ and $1+\lambda=1-\phi^2=-\phi$, so the admissible values $s\notin\{0,1,\phi^2,-\phi\}$ are exactly those allowed in Proposition~\ref{prop:design}, and \eqref{eq:q45} becomes $Q_\phi(s)$ of \eqref{eq:family}. By the proposition $F_\phi(s)$ realizes $T_\cF$ with pairwise non-parallel $q_i$; it is tight, hence rich by Lemma~\ref{lem:shape}, and it contains the five radial triples and the ten triples of $T_\cF$. Part~(b) is the first half of Proposition~\ref{prop:design}, after the linear map that sends $q_1,q_2$ to $(1,0),(0,1)$.
+
+For the generic statement in (a), each of the fifteen rich lines is a rational function of $s$, and so is the condition that two of their directions coincide or that a further triple is collinear. Such a condition either holds identically or at finitely many $s$. Over $\Q(\sqrt5)(s)$ the set $F(s)$ has exactly these fifteen collinear triples and $15$ directions (Section~\ref{sec:comp}), so none holds identically.
+\end{proof}
+
+The design $T_\cF$ explains the structure of $F_\phi(s)$.
+
+\begin{proposition}\label{prop:desargues}
+The ten points $a_i,b_i$ and the ten lines of $T_\cF$ form the Desargues configuration $(10_3)$: with the labels of Table~\ref{tab:design}, the points are the $2$-subsets of $\{1,\dots,5\}$, the lines are the $3$-subsets, and a point lies on a line exactly when it is contained in it. Two of the ten points lie on a common line of $T_\cF$ if and only if their labels meet; the graph of non-collinear pairs is the Kneser graph $K(5,2)$, the Petersen graph, as is classical for the Desargues configuration, and the five radial pairs $\{a_i,b_i\}$ form a perfect matching of it.
+\end{proposition}
+
+\begin{proof}
+Each line of Table~\ref{tab:design} consists of the three $2$-subsets of its label, which is checked line by line, and the labels of the points are the ten $2$-subsets. The pairs $\{\pi(a_i),\pi(b_i)\}$ are $\{24,15\}$, $\{45,23\}$, $\{13,25\}$, $\{12,34\}$, $\{35,14\}$, each disjoint.
+\end{proof}
+
+The ten equations of $T_\cF$ are linear in the ten Pl\"ucker coordinates $D_{ij}$, with coefficients in $\{0,\pm1,\pm\mu\}$. Their rank is $6$ for every $\mu\ne0$, so for each $\mu$ the solutions form a projective $3$-space in $\mathbb P^9$, and the Grassmannian $\mathrm{Gr}(2,5)$ has codimension $3$ there. The expected intersection is finite; at $\mu=3$ and $\mu=-5/7$ it consists of five points, each with some $D_{ij}=0$. At the two roots of $\mu^2+3\mu+1$ the intersection contains a curve: $\cF$ is an excess intersection, and Proposition~\ref{prop:design} is the explicit form of this curve. Without the rank defect the expected dimension would be negative. The design of $S_{11}$, five lines with four points each, has an isolated solution.
+
+\subsection{Affine classes and extensions}
+
+The conjugate family gives no new affine classes.
+
+\begin{lemma}\label{lem:conj}
+Let $s\notin\{0,1,\bar\varphi^2,-\bar\varphi\}$ and $s'=\varphi^2-\varphi^3s$. Then $s'$ is admissible for $\varphi$, and a linear map takes $\bar F(s)$ onto $F(s')$.
+\end{lemma}
+
+\begin{proof}
+Let $a_i=q_i$ and $b_i=-\bar\varphi^2q_i$ be the points of $\bar F(s)$ other than $O$, and put
+\[
+(A_1,\dots,A_5)=(b_4,b_5,b_3,b_2,b_1),\qquad (B_1,\dots,B_5)=(a_4,a_5,a_3,a_2,a_1).
+\]
+Since $\varphi\bar\varphi=-1$, we have $B_i=-\varphi^2A_i$. Replacing each $a_i$ by $A_i$ and each $b_i$ by $B_i$ takes the lines $L_1,\dots,L_{10}$ of Table~\ref{tab:design} to $L_{10},L_3,L_4,L_5,L_2,L_9,L_8,L_6,L_7,L_1$, in this order. As $\bar F(s)$ realizes $T_\cF$ and no two $q_i$ are parallel, $\{O\}\cup\{A_i\}\cup(-\varphi^2)\{A_i\}$ also realizes $T_\cF$ and no two $A_i$ are parallel. After the linear map that sends $A_1,A_2$ to $(1,0),(0,1)$, Proposition~\ref{prop:design} with $\lambda=-\varphi^2$ shows that this set is $F(s'')$, where $B_3=(1-s'')A_1+s''A_2$, and that $s''\notin\{0,1,\varphi^2,-\varphi\}$.
+
+It remains to show that $s''=s'$. By \eqref{eq:family},
+\[
+A_1=b_4=-\bar\varphi^2\,\frac{(1-s,-\bar\varphi s)}{s-\bar\varphi^2},\qquad
+A_2=b_5=-\bar\varphi^2\,\frac{(\bar\varphi(1-s),-s)}{s+\bar\varphi},\qquad
+B_3=a_3=-\varphi^2(1-s,s).
+\]
+From $\varphi\bar\varphi=-1$ we get $s'=-\varphi^3(s+\bar\varphi)$ and $1-s'=-\varphi+\varphi^3s=\varphi^3(s-\bar\varphi^2)$. Hence
+\[
+(1-s')A_1+s'A_2=-\bar\varphi^2\varphi^3\bigl((1-s,-\bar\varphi s)-(\bar\varphi(1-s),-s)\bigr)=-\bar\varphi^2\varphi^3(1-\bar\varphi)(1-s,s)=-\varphi^2(1-s,s),
+\]
+which is $B_3$, because $1-\bar\varphi=\varphi$ and $\bar\varphi^2\varphi^4=\varphi^2$. As $A_1,A_2$ is a basis, $s''=s'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}(c)]
+In $F(s)$ the points $a_1=(1,0)$, $a_2=(0,1)$ and $b_3=(1-s,s)$ are distinct and collinear, and $b_3-a_1=s(a_2-a_1)$, so $s\in\Rat(F(s))$. If $F(s)$ and $F(s')$ are affinely equivalent, then $s'\in\Rat(F(s'))=\Rat(F(s))$, a set of at most $11\cdot10\cdot9=990$ numbers. So each affine class contains $F(s)$ for at most $990$ values of $s$. There are uncountably many admissible $s$, and infinitely many rational ones, for which the coordinates of $F(s)$ lie in $\Q(\sqrt5)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:family}(d)]
+By Lemma~\ref{lem:ext1}, $x$ must satisfy $\dir(xp)\in\Dir(F(s))$ for all $p\in F(s)$. Every direction of $F(s)$ is the direction of one of its fifteen rich lines, which are rational functions of $s$. So $x$ lies on $O+\R d$ and on $a_1+\R d'$ for two such directions $d,d'$, or, if these lines coincide, on $a_2+\R d''$. This gives $224$ candidate points $x(s)$ with coordinates in $\Q(\sqrt5)(s)$, none of which satisfies all conditions identically in $s$. For a candidate and a point $p_k$ of $F(s)$, the condition that $x(s)-p_k$ be parallel to one of the fifteen directions holds at $s_0$ only if $s_0$ is a root of the numerator of one of fifteen determinants; so an extension at $s_0$ forces $s_0$ to be a root of an irreducible factor common to the conditions of all $k$, or a root of a denominator of $x(s)$, or a value where $d$ and $d'$ coincide. All these factors are linear over $\Q(\sqrt5)$ and give $29$ values of $s$, of which $25$ are admissible (the other four are $0$, $1$, $\varphi^2$, $-\varphi$). An exact test at each admissible one finds an extension exactly at the five values listed, each with a unique point and a $12$-point rich set affinely equivalent to $E_{12}$; the five sets $F(s)$ are affinely equivalent to $F(1/2)$.
+\end{proof}
+
+\subsection{Tight sets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tight}]
+A tight $P$ realizes an inclusion-minimal tight design formed by some of its rich lines. For each minimal tight design and each $\mu$, the realizations modulo linear maps are the points of $\mathrm{Gr}(2,k)$ in the solution space of the equations \eqref{eq:collin} with all $D_{ij}\ne0$ (Lemma~\ref{lem:collin}). We enumerated all minimal tight designs: $2$, $28$, $2616$ for $k=3,4,5$, in $1$, $2$, $22$ classes modulo relabelling and the exchange of $a$ and $b$ (which replaces $\lambda$ by $1/\lambda$), and $4948344$ designs in $3462$ classes for $k=6$. Each class was decided by a Gr\"obner basis in the chart $q_1=(1,0)$, $q_2=(0,1)$, with the condition $\mu(\mu-1)\prod_{i<j}D_{ij}\ne0$ imposed by an extra variable (Section~\ref{sec:comp}). For $k=3$ the only solution is $\mu=-2$, the set $S_7$ (with $\lambda=-\frac12$, and $\lambda=-2$ after exchanging $a$ and $b$). For $k=4$ the solutions are $E_9$ at the roots of $\mu^2+3\mu+1$ and a solution at $\mu=-1$ whose nine points would carry twelve lines with three points, the affine plane of order $3$, which is not real (every pair of its nine points lies on a three-point line, against the Sylvester--Gallai theorem). For $k=5$ exactly two classes are non-empty, both at $\mu^2+3\mu+1=0$: the design of $S_{11}$, with an isolated solution, and $T_\cF$, whose solutions are described by Proposition~\ref{prop:design}. For $k=6$ every class is empty over $\mathbb C$. The statement on the Desargues configuration is Proposition~\ref{prop:desargues}.
+\end{proof}
+
+For $k=6$ most classes are excluded by a sub-design: if a design has a realization, then so has its restriction to any set $I$ of indices (keep the parts of its lines with indices in $I$ that still have three points), with the same $\mu$ and the $D_{ij}$, $i,j\in I$; so an empty restriction excludes the design. Of the $3462$ classes, $3368$ have an empty restriction to four indices, $90$ to five, and the last $4$ are empty by a full Gr\"obner basis computation.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=1.520]
+\draw[gray!70, line width=0.4pt] (0.5729,-0.5878) -- (-0.2188,0.2245);
+\draw[gray!70, line width=0.4pt] (0.7697,0.3170) -- (-0.2940,-0.1211);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-2.6180,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.5000,-0.1625) -- (-1.3090,0.4253);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (-0.8090,-2.4899);
+\draw[gray!70, line width=0.4pt] (-0.2188,0.2245) -- (-0.8090,-2.4899);
+\draw[gray!70, line width=0.4pt] (-1.3090,0.4253) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (-2.6180,-0.0000) -- (0.7697,0.3170);
+\draw[gray!70, line width=0.4pt] (-2.6180,-0.0000) -- (0.5000,-0.1625);
+\draw[gray!70, line width=0.4pt] (-1.3090,0.4253) -- (0.5729,-0.5878);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (-0.8090,-2.4899) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (0.5729,-0.5878) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (-0.8090,-2.4899) -- (0.7697,0.3170);
+\draw[gray!70, line width=0.4pt] (-2.6180,-0.0000) -- (0.3090,0.9511);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2188,0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2940,-0.1211) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,-0.1625) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5729,-0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.7697,0.3170) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-2.6180,-0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-1.3090,0.4253) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,-2.4899) {};
+
+\node[below right=-1pt, font=\scriptsize] at (0.0000,0.0000) {$O$};
+\node[above left=-1pt, font=\scriptsize] at (-0.2188,0.2245) {$a_{4}$};
+\node[below left=-1pt, font=\scriptsize] at (-0.2940,-0.1211) {$a_{3}$};
+\node[above right=-1pt, font=\scriptsize] at (1.0000,0.0000) {$a_{1}$};
+\node[right=0pt, font=\scriptsize] at (0.5000,-0.1625) {$a_{5}$};
+\node[above right=-1pt, font=\scriptsize] at (0.3090,0.9511) {$a_{2}$};
+\node[above right=-1pt, font=\scriptsize] at (0.5729,-0.5878) {$b_{4}$};
+\node[above right=-1pt, font=\scriptsize] at (0.7697,0.3170) {$b_{3}$};
+\node[above right=-1pt, font=\scriptsize] at (-2.6180,-0.0000) {$b_{1}$};
+\node[above right=-1pt, font=\scriptsize] at (-1.3090,0.4253) {$b_{5}$};
+\node[above right=-1pt, font=\scriptsize] at (-0.8090,-2.4899) {$b_{2}$};
+\end{tikzpicture}\\[2pt]{\small $F(1/3)$ and its $15$ rich lines}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\begin{tikzpicture}[scale=1.520]
+\draw[gray!60, dashed, line width=0.4pt] (0.5729,-0.5878) -- (-0.2188,0.2245);
+\draw[gray!60, dashed, line width=0.4pt] (0.7697,0.3170) -- (-0.2940,-0.1211);
+\draw[gray!60, dashed, line width=0.4pt] (1.0000,0.0000) -- (-2.6180,-0.0000);
+\draw[gray!60, dashed, line width=0.4pt] (0.5000,-0.1625) -- (-1.3090,0.4253);
+\draw[gray!60, dashed, line width=0.4pt] (0.3090,0.9511) -- (-0.8090,-2.4899);
+\draw[black, line width=0.6pt] (-0.2188,0.2245) -- (-0.8090,-2.4899);
+\draw[black, line width=0.6pt] (-1.3090,0.4253) -- (1.0000,0.0000);
+\draw[black, line width=0.6pt] (-2.6180,-0.0000) -- (0.7697,0.3170);
+\draw[black, line width=0.6pt] (-2.6180,-0.0000) -- (0.5000,-0.1625);
+\draw[black, line width=0.6pt] (-1.3090,0.4253) -- (0.5729,-0.5878);
+\draw[black, line width=0.6pt] (1.0000,0.0000) -- (0.3090,0.9511);
+\draw[black, line width=0.6pt] (-0.8090,-2.4899) -- (1.0000,0.0000);
+\draw[black, line width=0.6pt] (0.5729,-0.5878) -- (0.3090,0.9511);
+\draw[black, line width=0.6pt] (-0.8090,-2.4899) -- (0.7697,0.3170);
+\draw[black, line width=0.6pt] (-2.6180,-0.0000) -- (0.3090,0.9511);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2188,0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2940,-0.1211) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,-0.1625) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5729,-0.5878) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.7697,0.3170) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-2.6180,-0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-1.3090,0.4253) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.8090,-2.4899) {};
+
+\node[below right=-1pt, font=\scriptsize] at (0.0000,0.0000) {$O$};
+\node[above left=-1pt, font=\scriptsize] at (-0.2188,0.2245) {\scriptsize 12};
+\node[below left=-1pt, font=\scriptsize] at (-0.2940,-0.1211) {\scriptsize 13};
+\node[above right=-1pt, font=\scriptsize] at (1.0000,0.0000) {\scriptsize 24};
+\node[right=0pt, font=\scriptsize] at (0.5000,-0.1625) {\scriptsize 35};
+\node[above right=-1pt, font=\scriptsize] at (0.3090,0.9511) {\scriptsize 45};
+\node[above right=-1pt, font=\scriptsize] at (0.5729,-0.5878) {\scriptsize 34};
+\node[above right=-1pt, font=\scriptsize] at (0.7697,0.3170) {\scriptsize 25};
+\node[above right=-1pt, font=\scriptsize] at (-2.6180,-0.0000) {\scriptsize 15};
+\node[above right=-1pt, font=\scriptsize] at (-1.3090,0.4253) {\scriptsize 14};
+\node[above right=-1pt, font=\scriptsize] at (-0.8090,-2.4899) {\scriptsize 23};
+\end{tikzpicture}\\[2pt]{\small the Desargues configuration $T_\cF$}
+\end{minipage}
+\caption{The member $F(1/3)$ of $\cF$, drawn in the affine frame in which $q_1,q_2$ are two vertices of a regular pentagon centred at $O$. Right: the ten lines of $T_\cF$ (solid) with the labels of Table~\ref{tab:design}; the radial lines are dashed.}\label{fig:family}
+\end{figure}
+
+
+\section{Eleven points}\label{sec:eleven}
+
+The cases $n=9,10,11$ of Theorem~\ref{thm:small} rest on the enumeration of Section~\ref{sec:comp}: every rich set with $n\le11$ points has the type of one of the realizable types found there, and those are, up to isomorphism: for $n=9$ one type, realized exactly by $E_9$ and its Galois conjugate; for $n=10$ one type, realized exactly by $E_{10}$ and its Galois conjugate; for $n=11$ four types whose realization space modulo affine maps is finite, realized by $S_{11}$, by $F(1/2)$, by $F(2)$ and its Galois conjugate $\bar F(2)$, which is affinely equivalent to $F(-1-\sqrt5)$, and by $C_{11}$, and one type with a one-dimensional realization space, the type of $F(1/3)$. The following proposition identifies the realizations of this type by hand.
+
+\begin{proposition}\label{prop:typeF}
+Every realization of the type of $F(1/3)$ is affinely equivalent to $F(s)$ for an admissible $s$.
+\end{proposition}
+
+\begin{proof}
+Label the points of $F(1/3)$ as $O$, $a_i=q_i$, $b_i=-\varphi^2q_i$. Its type consists of the five radial lines $\{O,a_i,b_i\}$, the ten lines of $T_\cF$ and ten pairs on no rich line. For each $i<j$ exactly one of the pairs $\{a_i,a_j\}$, $\{b_i,b_j\}$ lies on a line of $T_\cF$, and since $b_j-b_i=-\varphi^2(a_j-a_i)$ the other one is in the same direction class. So in the type, $\{a_i,a_j\}$ and $\{b_i,b_j\}$ are in one class for all $i\ne j$.
+
+Let $P'$ be a realization, with points named as in $F(1/3)$ and $O$ at the origin. The radial lines give $b_i=\lambda_ia_i$ with $\lambda_i\ne0,1$, and the five lines $\R a_i$ are distinct, so no two $a_i$ are parallel. For $i\ne j$ the vector $b_i-b_j=\lambda_ia_i-\lambda_ja_j$ is a multiple of $a_i-a_j$, so $\lambda_i=\lambda_j$. So $P'=\{O\}\cup Q'\cup\lambda Q'$ realizes $T_\cF$ with no two vectors of $Q'$ parallel. By Theorem~\ref{thm:family}(b) a linear map takes $P'$ to $F(s)$ or $\bar F(s)$ for an admissible $s$, and in the second case Lemma~\ref{lem:conj} gives a linear map onto a set $F(s')$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+The cases $n\le8$ are Theorems~\ref{thm:le6}, \ref{thm:seven} and~\ref{thm:eight}. For $9\le n\le11$ the computation of Section~\ref{sec:comp} lists the realizable types and their realizations as stated at the beginning of this section, and Proposition~\ref{prop:typeF} identifies the realizations of the type of $F(1/3)$. The Galois conjugates of $E_9$, $E_{10}$ and $S_{11}$ are affinely equivalent to them (Section~\ref{sec:examples}); for $E_9$ this follows from $S_{11}$, since an affine map from the conjugate of $S_{11}$ to $S_{11}$ fixes the centre, the only point on five rich lines, and maps the five three-point lines through it onto each other, while $E_9$ is $S_{11}$ without the two points other than $O$ of one of these lines. The sets $F(1/2)$, $F(2)$ and $F(-1-\sqrt5)$ are of the form $F(s)$ with $s$ admissible, so every $11$-point rich set is affinely $S_{11}$, $C_{11}$, or $F(s)$ for an admissible $s$. These are distinct: the number of rich lines is an affine invariant, $S_{11}$ has $10$ rich lines, $C_{11}$ has $11$, and every member of $\cF$ has at least thirteen: the five radial lines, and at least eight others, since two triples of $T_\cF$ share at most one point and a line not through $O$ contains at most one of $a_i,b_i$ for each $i$, so two lines of $T_\cF$ can coincide only in a line with five of the ten points $a_i,b_i$, no three lines of $T_\cF$ coincide, and there are at most two such five-point lines. The direction count of $F(s)$ was obtained by factoring, over $\Q(\sqrt5)$, the $105$ polynomials whose roots are the values of $s$ at which two of the fifteen directions of $F(s)$ coincide: exactly $25$ admissible values are roots, each merges exactly one pair of directions, and an exact test of affine equivalence sorts the $25$ sets into the classes of $F(1/2)$ (the five values of Theorem~\ref{thm:family}(d)), $F(2)$ (ten values, among them $2$ and $-1$) and $F(-1-\sqrt5)$ (ten values); these three classes are pairwise inequivalent. Finally $K(C_{11})=\Q(a)$ with $a^3+2a^2+3a+1=0$ (Section~\ref{sec:examples}); substituting $a=-1/(1+\rho)$ shows $\Q(a)=\Q(\rho)$.
+\end{proof}
+
+\section{The rigid examples}\label{sec:examples}
+
+\subsection{Coordinates}
+
+$S_7$, $S_{11}$ and $E_9$ are described in the introduction; $S_7=\{c\}\cup T\cup T'$ for a triangle $T$ with centroid $c$ and the image $T'$ of $T$ under the homothety of ratio $-\frac12$ about $c$, and $S_{11}=\{O\}\cup V\cup(-\varphi^{-2})V$ for the regular pentagon $V$. The rich lines of $S_{11}$ are the five axes $\{O,v_k,w_k\}$ and the five diagonals, each with two vertices and two inner points. In $E_9$ the direction of the axis through $v_0$ no longer occurs, and every diagonal keeps at least three points, since none contains both $v_0$ and $w_0$.
+
+\paragraph{$E_{10}$.} With $r=\sqrt2$,
+\[
+E_{10}=\{(0,0),(1,0),(0,1),(1,1),(-1,1),(\tfrac r2,1),(1,1+r),(-1-r,-1-r),(r-1,1-r),(3-2r,r-1)\}.
+\]
+Its rich lines are the line $y=1$ with four points and ten lines with three points, one in each of its $11$ directions.
+
+\paragraph{$C_{11}$.} Let $\rho$ be the plastic number, the real root of $\rho^3=\rho+1$ ($\rho=1.32471\ldots$), and $a=-\rho^{-3}$ ($a=-0.43015\ldots$), the real root of $a^3+2a^2+3a+1=0$. Then
+\[
+C_{11}=\{(0,0),(1,0),(0,1),(a,0),(0,a),(-1,-\rho),(-\rho,-1),(\rho^3,\rho^4),(\rho^4,\rho^3),(-a,a+1),(a+1,-a)\},
+\]
+and in terms of $a$ one has $\rho=a^2+2a+2$, $\rho^3=a^2+2a+3$ and $\rho^4=2a^2+3a+4$. Numbering the points $0,\dots,10$ in the order written, the rich lines are $\{0,1,3\}$, $\{0,2,4\}$, $\{0,5,7,9\}$, $\{0,6,8,10\}$, $\{1,2,9,10\}$, $\{1,4,6\}$, $\{2,3,5\}$, $\{3,8,9\}$, $\{4,7,10\}$, $\{3,6,7\}$, $\{4,5,8\}$, and the reflection $(x,y)\mapsto(y,x)$ preserves $C_{11}$. With $\omega=1/a=-\rho^3$, $v=(-a,1+a)$ and $v'=(1+a,-a)$,
+\[
+C_{11}=\{O\}\cup\{e_1,ae_1\}\cup\{e_2,ae_2\}\cup\{v,\omega v,\omega^2v\}\cup\{v',\omega v',\omega^2v'\},
+\]
+so four lines through $O$ carry all points, and $e_1,e_2,v,v'$ lie on the line $x+y=1$. Indeed $\omega v=(-1,\omega+1)$ with $\omega+1=1-\rho^3=-\rho$, and $\omega^2v=(-\omega,\omega^2+\omega)$ with $-\omega=\rho^3$ and $\omega^2+\omega=\rho^3(\rho^3-1)=\rho^4$.
+
+\paragraph{$E_{12}$.} With $v_k$ as for $S_{11}$,
+\[
+E_{12}=\{O,v_0,v_1\}\cup\{-\varphi^{-2}v_k:k\in\Z/5\}\cup\{\varphi^{-4}v_2,\ \varphi^{-4}v_4,\ (2\varphi)^{-1}v_3,\ -(2\varphi^3)^{-1}v_3\}.
+\]
+It has $14$ directions, one rich line with four points and $18$ with three. By Theorem~\ref{thm:family}(d), $E_{12}$ is affinely $F(1/2)\cup\{x\}$ for a unique point $x$.
+
+\paragraph{$X_{13}$ and $X_{12}$.} In barycentric coordinates on a triangle, with $\sigma=1/\sqrt3$, $X_{13}$ consists of the three vertices, the centroid, and all permutations of $(1-2\sigma,\sigma,\sigma)$, of $(2\sigma-1,1-\sigma,1-\sigma)$ and of $(\frac{1-\sigma}2,\frac{1-\sigma}2,\sigma)$. Its rich lines are three lines with five points (the medians) and nine with three, and it has $12$ directions. $X_{12}$ is $X_{13}$ without the centroid; it has $12$ directions, three rich lines with four points and nine with three. No other point of $X_{13}$ can be removed keeping richness, and no point of $X_{12}$ can.
+
+\paragraph{$Y_{14}$.} With $r=\sqrt2$, $Y_{14}$ consists of the points
+\[
+\begin{gathered}
+(\pm1,0),\ (\pm(1-\tfrac r2),\tfrac r2),\ (\pm(\tfrac12-\tfrac r2),\tfrac12),\ (\pm(3-2r),2-r),\\
+(0,1),\ (0,r-1),\ (0,\tfrac r2),\ (0,\tfrac{3+r}7),\ (0,\tfrac{1+2r}7),\ (0,\tfrac12).
+\end{gathered}
+\]
+It is symmetric in the line $x=0$, which holds six of its points; the other rich lines have three points each, $22$ of them, and it has $20$ directions.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrlllr}
+\toprule
+set & $n$ & $|\Dir|$ & rich lines & field & closing polynomial & $|\mathrm{Aut}|$\\
+\midrule
+$S_7$ & 7 & 6 & $6\times3$ & $\Q$ & $2t-1$ & 6\\
+$E_9$ & 9 & 9 & $8\times3,\ 1\times4$ & $\Q(\sqrt5)$ & $t^2-t-1$ & 2\\
+$E_{10}$ & 10 & 11 & $10\times3,\ 1\times4$ & $\Q(\sqrt2)$ & $2t^2-1$ & 1\\
+$S_{11}$ & 11 & 10 & $5\times3,\ 5\times4$ & $\Q(\sqrt5)$ & $t^2-t-1$ & 10\\
+$C_{11}$ & 11 & 11 & $8\times3,\ 3\times4$ & $\Q(\rho)$ & $7t^3-10t^2+5t-1$ & 2\\
+$E_{12}$ & 12 & 14 & $18\times3,\ 1\times4$ & $\Q(\sqrt5)$ & $t^2+3t+1$ & 2\\
+$X_{12}$ & 12 & 12 & $9\times3,\ 3\times4$ & $\Q(\sqrt3)$ & $2t^2-2t-1$ & 6\\
+$X_{13}$ & 13 & 12 & $9\times3,\ 3\times5$ & $\Q(\sqrt3)$ & $2t^2-2t-1$ & 6\\
+$Y_{14}$ & 14 & 20 & $22\times3,\ 1\times6$ & $\Q(\sqrt2)$ & $2t^2-1$ & 2\\
+\bottomrule
+\end{tabular}
+\caption{The rigid rich sets: number of points and of directions, rich lines by size, the field $K(P)$, the closing polynomial of the construction of Theorem~\ref{thm:rigid} for one choice of construction, and the order of the group of affine maps preserving the set. $\rho^3=\rho+1$.}\label{tab:rigid}
+\end{table}
+
+All nine sets are rich, which is checked from the coordinates by listing, for each pair, a rich line in its direction. The fields separate $S_7$ from the rest, and within each field the size and the number of directions separate the sets; $E_{10}$ and $Y_{14}$ are not affinely contained in one another, by size and since no $10$-point subset of $Y_{14}$ is rich.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=3.039]
+\draw[gray!70, line width=0.4pt] (-0.3820,-0.0000) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (-0.1180,-0.3633) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (0.3090,-0.2245) -- (-0.1180,0.0858);
+\draw[gray!70, line width=0.4pt] (0.3090,0.2245) -- (-0.2500,-0.1816);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.3633) -- (0.0451,-0.1388);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.1180,-0.3633);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.1180,0.3633);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.0858) -- (1.0000,0.0000);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (-0.2500,-0.1816);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (-0.3820,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.3090,0.9511) -- (0.3090,-0.2245);
+\draw[gray!70, line width=0.4pt] (-0.2500,-0.1816) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (0.0451,-0.1388) -- (0.3090,0.9511);
+\draw[gray!70, line width=0.4pt] (-0.1180,-0.3633) -- (-0.3820,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.3090,-0.2245) -- (-0.3820,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.3090,0.2245) -- (-0.3820,-0.0000);
+\draw[gray!70, line width=0.4pt] (0.3090,0.2245) -- (-0.1180,-0.3633);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.3633) -- (-0.1180,-0.3633);
+\draw[gray!70, line width=0.4pt] (-0.1180,0.3633) -- (0.3090,-0.2245);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.9511) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.3820,-0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,-0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,-0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3090,0.2245) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,0.3633) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.1180,0.0858) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0451,-0.1388) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2500,-0.1816) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0955,0.0694) {};
+
+\end{tikzpicture}\\[2pt]{\small $E_{12}$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[scale=4.200]
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (0.8660,0.5000);
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (0.5000,0.5000);
+\draw[gray!70, line width=0.4pt] (0.0000,0.0000) -- (0.6830,0.1830);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.1340,0.5000);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.5000,0.5000);
+\draw[gray!70, line width=0.4pt] (1.0000,0.0000) -- (0.3170,0.1830);
+\draw[gray!70, line width=0.4pt] (0.5000,0.8660) -- (0.5000,-0.1340);
+\draw[gray!70, line width=0.4pt] (0.5000,0.8660) -- (0.6830,0.1830);
+\draw[gray!70, line width=0.4pt] (0.3170,0.1830) -- (0.5000,0.8660);
+\draw[gray!70, line width=0.4pt] (0.1340,0.5000) -- (0.8660,0.5000);
+\draw[gray!70, line width=0.4pt] (0.5000,-0.1340) -- (0.8660,0.5000);
+\draw[gray!70, line width=0.4pt] (0.5000,-0.1340) -- (0.1340,0.5000);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.0000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.8660) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.2887) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.8660,0.5000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.1340,0.5000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,-0.1340) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.6340,0.3660) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3660,0.3660) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.1340) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.5000,0.5000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.6830,0.1830) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3170,0.1830) {};
+
+\end{tikzpicture}\\[2pt]{\small $X_{13}$}
+\end{minipage}\\[10pt]
+\begin{minipage}[b]{\textwidth}\centering
+\begin{tikzpicture}[scale=2.600]
+\draw[gray!70, line width=0.4pt] (0.0000,2.5000) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (-0.3106,1.2500) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (0.0000,1.7678) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (-0.4394,1.7678) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (0.0000,1.5765) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (-0.2574,1.4645) -- (1.5000,0.0000);
+\draw[gray!70, line width=0.4pt] (0.0000,1.0355) -- (0.4394,1.7678);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.4394,1.7678);
+\draw[gray!70, line width=0.4pt] (-0.4394,1.7678) -- (0.4394,1.7678);
+\draw[gray!70, line width=0.4pt] (-0.2574,1.4645) -- (0.4394,1.7678);
+\draw[gray!70, line width=0.4pt] (-0.3106,1.2500) -- (0.2574,1.4645);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.0000,1.5765);
+\draw[gray!70, line width=0.4pt] (-0.3106,1.2500) -- (0.3106,1.2500);
+\draw[gray!70, line width=0.4pt] (-0.3106,1.2500) -- (0.0000,2.5000);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.2574,1.4645);
+\draw[gray!70, line width=0.4pt] (-0.4394,1.7678) -- (0.2574,1.4645);
+\draw[gray!70, line width=0.4pt] (0.0000,2.5000) -- (0.3106,1.2500);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.0000,2.5000);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.3106,1.2500);
+\draw[gray!70, line width=0.4pt] (-1.5000,0.0000) -- (0.0000,1.7678);
+\draw[gray!70, line width=0.4pt] (-0.4394,1.7678) -- (0.0000,1.0355);
+\draw[gray!70, line width=0.4pt] (-0.2574,1.4645) -- (0.3106,1.2500);
+\draw[gray!70, line width=0.4pt] (0.0000,1.0355) -- (0.0000,2.5000);
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (1.5000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.4394,1.7678) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.3106,1.2500) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.2574,1.4645) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-1.5000,0.0000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.4394,1.7678) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.3106,1.2500) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (-0.2574,1.4645) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,2.5000) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.0355) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.7678) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.5765) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.3673) {};
+\node[circle, fill, inner sep=0pt, minimum size=3.2pt] at (0.0000,1.2500) {};
+
+\end{tikzpicture}\\[2pt]{\small $Y_{14}$}
+\end{minipage}
+\caption{Rich sets with $12$, $13$ and $14$ points, with their rich lines. $X_{12}$ is $X_{13}$ without the centroid. $Y_{14}$ is drawn in the coordinates of Section~\ref{sec:examples} after the affine map $(x,y)\mapsto(\frac32x,\frac52y)$.}\label{fig:large}
+\end{figure}
+
+
+\subsection{Rigidity}
+
+A \emph{construction} for a labelled set $P$ with type $\tau$ is a sequence of steps: three points not on a common block are placed at $(0,0)$, $(1,0)$, $(0,1)$; one point $p$ is placed as $p=q+t(v-u)$, where $q,u,v$ are already placed and $\{p,q\}$, $\{u,v\}$ are in one direction class of $\tau$; every further point $p$ is placed as the intersection of the line through a placed point $q_1$ in the direction of a class $c_1$ and the line through a placed point $q_2$ in the direction of a class $c_2\ne c_1$, where $\{p,q_1\}\in c_1$, $\{p,q_2\}\in c_2$, and each of $c_1,c_2$ already contains a pair of placed points. The construction expresses all points as rational functions of $t$; the conditions of $\tau$ not used by it are rational functions of $t$, and the \emph{closing polynomial} is the greatest common divisor of their numerators.
+
+\begin{lemma}\label{lem:construct}
+Let $P'$ be any realization of $\tau$. After the affine map that sends its three frame points to $(0,0),(1,0),(0,1)$, $P'$ is the constructed configuration at the value $t$ given by $p-q=t(v-u)$ in $P'$, and this $t$ is a root of the closing polynomial.
+\end{lemma}
+
+\begin{proof}
+The frame points are not collinear in $P'$, since three collinear points of a realization lie in a block. In $P'$ the pairs $\{p,q\}$ and $\{u,v\}$ are parallel and $u\ne v$, which defines $t$. At each further step, $p$ lies on both lines, and the classes $c_1\ne c_2$ have different directions in $P'$, so the lines meet only in $p$. Every condition of $\tau$ holds in $P'$ and the denominators, determinants of the intersection steps, do not vanish, so every numerator vanishes at $t$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+Richness and the data of Table~\ref{tab:rigid} are checked from the coordinates. For each of the nine sets a construction was carried out exactly; its closing polynomial $f$, given in Table~\ref{tab:rigid}, is irreducible over $\Q$ of degree $[K(P):\Q]$. An exact computation in $\Q[t]/(f)$ shows that the constructed configuration realizes the type with all non-degeneracy conditions satisfied; since this computation is valid at every root of $f$, every real root gives a realization, and these are the conjugates of $P$. By Lemma~\ref{lem:construct} there are no other realizations. For $S_{11}$, $E_9$, $E_{10}$, $E_{12}$, $X_{12}$, $X_{13}$ and $Y_{14}$ the Galois conjugate set is affinely equivalent to the set itself, and the cubic of $C_{11}$ has a single real root (see also Proposition~\ref{prop:c11cubic}). The statement on extensions of $C_{11}$ is Proposition~\ref{prop:c11ext}, and $X_{13}$ has $12=2\lfloor13/2\rfloor$ directions.
+\end{proof}
+
+The closing polynomial depends on the construction; another construction for $X_{12}$ gives $3t^2-6t+2$, and one for $C_{11}$ gives $(t^3+2t^2+3t+1)(t-1)$, where the factor $t-1$ corresponds to a degenerate configuration. The parameter $t$ is in each case a ratio of two parallel vectors between points of $P$, and it generates $K(P)$.
+
+\subsection{The cubic example}
+
+For $C_{11}$, the cubic field is forced by collinearities alone.
+
+\begin{proposition}\label{prop:c11cubic}
+Consider eleven points $O$, $e_1$, $e_2$, $Ae_1$, $Ae_2$, $v=(t,1-t)$, $v'=(1-t,t)$, $Bv$, $Bv'$, $Cv$, $Cv'$ with $A\notin\{0,1\}$, and require the collinearities of the rich lines of $C_{11}$ that are symmetric under $(x,y)\mapsto(y,x)$: $\{e_1,Ae_2,Bv'\}$, $\{Ae_1,Cv',v\}$, $\{Ae_1,Bv',Cv\}$ and their mirror images. Then $B=A/(A(1-t)+t)$, $C=A(1-t)/(1-2t+At)$ and $A^2(A-1)(t^3-2t^2+3t-1)=0$. With the parallelisms of the type of $C_{11}$ added, the solutions with $A\ne1$ are $A=a$, $t=-a$ with $a^3+2a^2+3a+1=0$; the only real one is $C_{11}$.
+\end{proposition}
+
+\begin{proof}
+The lines through $O$ and the line $x+y=1$ hold by construction. The first two conditions are linear in $B$ and $C$ and give the stated values; substituting them into the third gives the stated product. The parallelism conditions of the ordinary pairs factor as products of $A-1$ with $A+t$, with $A(t-1)^2-2t+1$, with $A(t-1)^3-t^3$ and with powers of $A$ and $t$, and a Gr\"obner basis of all conditions, saturated by $A(A-1)$, is $\{A+t,\ A^3+2A^2+3A+1\}$. The polynomial $t^3-2t^2+3t-1=-\chi(-t)$, $\chi(x)=x^3+2x^2+3x+1$, has discriminant $-23$ and one real root.
+\end{proof}
+
+The parameter $A$ alone is a projective motion: the homology with centre $O$ and axis $x+y=1$ fixes $O$, $e_1,e_2,v,v'$ and every line through $O$, and moves $Ae_1$ along the axis $\R e_1$. So the symmetric incidence configuration of $C_{11}$ is projectively rigid, its field is forced by the collinearities, and the parallelisms only select the line at infinity, by the linear condition $A=-t$.
+
+\begin{lemma}\label{lem:ext2}
+Let $X$ be rich and $x\ne y$ points not in $X$. Then $X\cup\{x,y\}$ is rich if and only if every $p\in X$ with $\dir(xp)\notin\Dir(X)$ lies on the line $xy$, the same holds for $y$, and $\dir(xy)\in\Dir(X)$ or the line $xy$ meets $X$. In particular each of $x,y$ has at most one point $p\in X$ with $\dir(xp)\notin\Dir(X)$.
+\end{lemma}
+
+\begin{proof}
+If $\dir(xp)\notin\Dir(X)$, a line of that direction with three points of $X\cup\{x,y\}$ contains at most one point of $X$, so it contains $x$, $y$ and a point $p'$ of $X$; it passes through $x$ and is parallel to $xp$, so it is the line $xp$ and $p'=p$ lies on $xy$. The pair $\{x,y\}$ is treated in the same way, and the converse is direct. If $x$ had two such points $p_1,p_2$, both would lie on $xy$, so $\dir(xp_1)=\dir(p_1p_2)\in\Dir(X)$.
+\end{proof}
+
+\begin{proposition}\label{prop:c11ext}
+No point $z\notin C_{11}$ has at most one point $p\in C_{11}$ with $\dir(zp)\notin\Dir(C_{11})$. Hence no rich set with $12$ or $13$ points contains $C_{11}$.
+\end{proposition}
+
+\begin{proof}
+Let $g_0=(0,0)$, $g_1=(1,0)$, $g_2=(0,1)$, $g_3=(-1,-\rho)$; no three of them are collinear. If $z$ has at most one point $p$ as in the statement, three of $g_0,\dots,g_3$, say $g_i,g_j,g_k$, satisfy $\dir(zg)\in\Dir(C_{11})$. The point $z$ is not on all three lines $g_ig_j$, $g_jg_k$, $g_ig_k$, so it is off the line of one of these pairs, say $g_ig_j$; then $z$ is the intersection of $g_i+\R d$ and $g_j+\R d'$ for directions $d\ne d'$ of $C_{11}$ (if $d=d'$ the two lines would coincide with $g_ig_j$). This leaves $374$ candidate points outside $C_{11}$, and an exact count in $\Q(a)$ shows that each of them has at least two such points $p$. By Lemmas~\ref{lem:ext1} and~\ref{lem:ext2}, $C_{11}$ has no rich extension by one or two points.
+\end{proof}
+
+\section{Polygonal examples}\label{sec:polygonal}
+
+We use the Sylvester--Gallai theorem: a finite set of points not all on a line has a line through exactly two of its points. For completeness we include Kelly's short proof: among the pairs $(p,M)$ of a point $p$ of the set and a line $M$ through at least two points of the set, with $p\notin M$, choose one with the least distance from $p$ to $M$, and let $f$ be the foot of the perpendicular. If $M$ held three points, two of them would lie on one side of $f$ (or at $f$), and the one closer to $f$, with the line through $p$ and the farther one, would give a smaller distance.
+
+\begin{proof}[Proof of Theorem~\ref{thm:polygonal}, the reduction]
+By Theorem~\ref{thm:ungar}, $2\lfloor n/2\rfloor\le|\Dir(P)|\le 2m$, so $n\le2m+1$. Apply the linear map, so that $\Dir(P)\subseteq\Dir_{2m}$. Let $p_0p_1$ be a line with exactly two points of $P$. The rotation by $\pi/(2m)$ permutes $\Dir_{2m}$ cyclically, so after a power of it $p_1-p_0$ has direction $0$; after a translation and a homothety, $p_0=(0,0)$ and $p_1=(1,0)$. Every other point $z$ of $P$ is off the line $p_0p_1$, so $\dir(zp_0)$ and $\dir(zp_1)$ are two different directions of $\Dir_{2m}\setminus\{0\}$, and
+\[
+z\in C_m=\{(\R d)\cap((1,0)+\R d'):\ d\ne d'\in\Dir_{2m}\setminus\{0\}\},\qquad |C_m|\le(2m-1)(2m-2). \qedhere
+\]
+\end{proof}
+
+For each $m$ the remaining problem is finite: choose a subset of $\{p_0,p_1\}\cup C_m$ containing $p_0,p_1$, in which no pair has a direction outside $\Dir_{2m}$, the line $p_0p_1$ has no third point, and every direction is rich. We solved it exactly for $3\le m\le18$ and $m=20,24$ (Section~\ref{sec:comp}); for $m=2$ it is empty by Theorem~\ref{thm:small}, since $n\le5$. Every solution is affinely one of $S_7$, $E_9$, $S_{11}$, $X_{12}$, $X_{13}$; these occur for $m=3$, $5$, $5$, $6$, $6$ respectively, and $\Dir_{2m'}\subseteq\Dir_{2m}$ when $m'\mid m$. Their direction sets are projectively all of $\Dir_6$, nine directions of $\Dir_{10}$, all of $\Dir_{10}$, $\Dir_{12}$, $\Dir_{12}$, and their fields are $\Q(\cos\frac\pi m)$ for $m=3,5,5,6,6$. This proves Theorem~\ref{thm:polygonal}.
+
+If $P$ is polygonal of order $m$, the points of $C_m$ have coordinates in the abelian field $\Q(e^{i\pi/(2m)})$, so $K(P)$ lies in an abelian field and every subfield of $K(P)$ is Galois over $\Q$. The cubic field of $C_{11}$ is not Galois (its discriminant $-23$ is not a square), so $C_{11}$ is not polygonal for any $m$. For $E_{10}$, $Y_{14}$ (field $\Q(\sqrt2)$) and $E_{12}$ (field $\Q(\sqrt5)$) the computation shows only that they are not polygonal for the orders computed.
+
+\section{Allowable sequences in which every move is rich}\label{sec:relax}
+
+An allowable sequence in which every move reverses a block of length at least $3$ and no move reverses all elements is a \emph{pseudo-example}; by Lemma~\ref{lem:allowable} every rich set gives one, and a pseudo-example is \emph{stretchable} if it arises in this way.
+
+\begin{lemma}\label{lem:times}
+Let $\eta$ assign to each pair $p<q$ of $\{1,\dots,n\}$ a value $\eta(pq)$ in $\{0,\dots,N-1\}$, such that every value is taken. There is an allowable sequence with $N$ moves in which $pq$ is reversed in move $\eta(pq)$ if and only if, for every triple $p<q<r$,
+\begin{enumerate}
+\item[(i)] $\eta(pr)$ lies between $\eta(pq)$ and $\eta(qr)$ (inclusive), and
+\item[(ii)] two of $\eta(pq),\eta(pr),\eta(qr)$ are equal only if all three are.
+\end{enumerate}
+The blocks of move $c$ are then the classes of the relation $\eta(pq)=c$.
+\end{lemma}
+
+\begin{proof}
+Necessity: restricted to $\{p,q,r\}$, the order $pqr$ reaches $rqp$ either by adjacent transpositions in the order $pq,pr,qr$ or in the order $qr,pr,pq$, which gives (i); a move reversing two pairs of the triple has all three points in one block and reverses the third pair too, which gives (ii). Sufficiency: let $S_c=\{pq:\eta(pq)\le c\}$. For $p<q<r$, if $pq,qr\in S_c$ then $\eta(pr)\le c$ by (i), and if $pr\in S_c$ then $pq$ or $qr$ is in $S_c$ by (i). These two closure properties characterize the inversion sets of permutations, so $S_c$ is the inversion set of a permutation $\pi_c$, with $\pi_{-1}$ the identity and $\pi_{N-1}$ the reversal. By (i) and (ii) the relation $\eta(pq)=c$ is transitive, so its classes are cliques. A class $K$ is consecutive in $\pi_{c-1}$: if $p<r$ are in $K$ and $q\notin K$ lies between them in $\pi_{c-1}$, then for $p<q<r$ both $\eta(pq),\eta(qr)>c=\eta(pr)$ contradicts (i), and for $q<p$ (the case $q>r$ is symmetric) $\eta(qp)\le c-1$ and $\eta(qr)\ge c$, so (i) forces $\eta(qr)=c$ and (ii) forces $\eta(qp)=c$, a contradiction. The pairs inside $K$ are not inverted in $\pi_{c-1}$, so reversing every class turns $S_{c-1}$ into $S_c$. Since every value is taken, every move is nonempty.
+\end{proof}
+
+\begin{lemma}\label{lem:round}
+Let $\eta$ satisfy (i) and (ii) with values in a totally ordered set, and let $f$ be a non-decreasing map from these values onto $\{0,\dots,N-1\}$ such that, for every triple, $f$ is equal on two of its pairs only if it is equal on all three. Then $f\circ\eta$ satisfies (i) and (ii).
+\end{lemma}
+
+\begin{proof}
+$f$ preserves weak inequalities, which gives (i); (ii) is the hypothesis.
+\end{proof}
+
+\paragraph{The construction.} Let $m\ge3$ be odd, $u_j=e^{i\pi j/m}$ for $j\in\Z/2m$ the vertices of a regular $2m$-gon, $O=0$, and measure directions in units of $\pi/(2m)$ modulo $2m$. Since $u_j-u_k=2i\sin(\pi(j-k)/(2m))\,e^{i\pi(j+k)/(2m)}$, the chord $u_ju_k$ has direction $j+k+m$, and $Ou_j$ has direction $2j$. So $R_0=\{O\}\cup\{u_j\}$ has the $2m$ directions $0,\dots,2m-1$; a pair has odd direction exactly when it is a chord between vertices of equal parity, and the only collinear triples of $R_0$ are the diameters. Write $u^+_k=u_{2k}$ and $u^-_k=u_{2k+m}=-u^+_k$, $k\in\Z/m$; these are the even and the odd vertices.
+
+For $0<\varepsilon<1$ let $R_\varepsilon=\{O\}\cup\{u^+_k\}\cup\{(1-\varepsilon)u^-_k\}$. The diameters $\{u^+_k,O,u^-_k\}$ stay collinear and the chords between two even or two odd vertices keep their directions. A mixed pair $\{u^+_a,u^-_b\}$ with $d=a-b\in(-\frac m2,\frac m2)$ has direction $2(a+b)+\frac{2m}\pi\psi_d$, where $\psi_d=\arctan(\kappa\tan(\pi d/m))$ and $\kappa=\varepsilon/(2-\varepsilon)$, as follows from $u^+_a+(1-\varepsilon)u^+_b=e^{i\pi(a+b)/m}\bigl((2-\varepsilon)\cos\frac{\pi d}m+i\varepsilon\sin\frac{\pi d}m\bigr)$. With $h=(m-1)/2$, the mixed pairs with $|d|=h$ are exactly the sides $u_ju_{j+1}$ of the polygon, with $d=h$ for $j$ even and $d=-h$ for $j$ odd, and $|\psi_d|<\psi_h$ for $|d|<h$. For small $\varepsilon$ all offsets are below a quarter unit.
+
+Define $f$ on the directions of $R_\varepsilon$: a side $u_ju_{j+1}$ goes to the odd integer next to its direction in $R_0$ on the side of its offset, and every other pair to its direction in $R_0$. With $\delta=\frac{2m}\pi\psi_h$, the preimage of an even column $e$ is the open arc $(e-\delta,e+\delta)$ and that of an odd column $c$ the closed arc $[c-1+\delta,c+1-\delta]$; so $f$ is non-decreasing along the circle of directions. Cut the circle at a point $\beta$ between the largest direction in column $0$ and $\delta$, sweep $R_\varepsilon$ from $\beta$, and number the columns from $\beta$; $f$ is then non-decreasing onto $\{0,\dots,2m-1\}$, since every even column contains radii and every odd column contains chords.
+
+\begin{proof}[Proof of Theorem~\ref{thm:relax}(a)]
+By Lemma~\ref{lem:allowable} the sweep of $R_\varepsilon$ gives crossing times satisfying (i) and (ii). We check the hypothesis of Lemma~\ref{lem:round}: let $f$ be equal on two pairs of a triple. (1) If both are not sides, they have the same direction in $R_0$ and share a point, so the triple is collinear in $R_0$, a diameter, and $f$ is equal on its three pairs. (2) If one is a side and one is not, the common value $c$ is odd; the sides $u_{j-1}u_j$ and $u_ju_{j+1}$ with $j$ odd both get $c=2j+m$, and a chord $u_xu_y$ of direction $c$ has $x+y\equiv2j$, so a chord sharing a point with one of these sides is $u_{j-1}u_{j+1}$, and the triple is $\{u_{j-1},u_j,u_{j+1}\}$, on which $f$ is $c$ three times. (3) Two sides with the same odd value $c$ determine $j$ from $2j\equiv c-m$ (the two solutions $j,j+m$ have different parity), so they are the two sides at $u_j$, as in (2).
+
+So $\Psi_m=f\circ\eta$ defines an allowable sequence with $2m$ moves (Lemma~\ref{lem:times}). Move $4k$ contains the block $\{u^+_k,O,u^-_k\}$, and move $2j+m$, $j$ odd, the block $\{u_{j-1},u_j,u_{j+1}\}$; since $m$ is odd these are all $2m$ moves, every other block has length $2$, and no move reverses all elements. The rotation by $2\pi/m$ and the reflections of $R_\varepsilon$ commute with $f$, so $\Psi_m$ is invariant under the dihedral group of order $2m$. For $m=3$, moving the odd vertices onto the chords $u_{j-1}u_{j+1}$ makes them the midpoints of the sides of the triangle of even vertices, and the remaining mixed pairs are diameters: $\Psi_3$ is the sequence of $S_7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relax}(b)]
+Let $m\ge5$ and suppose that $P$ realizes $\Psi_m$; name its points $O$, $U^+_k$, $U^-_k$ after $O$, $u^+_k$, $u^-_k$. The blocks $\{u^+_k,O,u^-_k\}$ give $U^-_k=\lambda_kU^+_k$ with $O$ at the origin and $\lambda_k\ne0,1$, and the $U^+_k$ span distinct lines. For $0<|a-b|<h$ the pairs $\{u^+_a,u^-_b\}$ and $\{u^+_b,u^-_a\}$ are not sides and have the same direction $2(a+b)$ in $R_0$, so they are in one move and $U^+_a-\lambda_bU^+_b\parallel U^+_b-\lambda_aU^+_a$. As $U^+_a$ and $U^+_b$ are linearly independent, $\lambda_a\lambda_b=1$. As $h\ge2$, this holds for $b=a+1$, all $a\in\Z/m$, so $\lambda_{a+2}=\lambda_a$; since $m$ is odd, all $\lambda_k$ are equal, with $\lambda_k^2=1$ and $\lambda_k\ne1$, so $\lambda_k=-1$. Writing $U_{2k}=U^+_k$ and $U_{2k+m}=U^-_k$, we get $U_{j+m}=-U_j$ for all $j$. The odd moves make $\{U_{j-1},U_j,U_{j+1}\}$ collinear for odd $j$, and the point reflection in $O$ gives the same for $j+m$, which is even. So consecutive triples are collinear for all $j$; chaining them puts all $U_j$ on the line $U_0U_1$, and $O$, the midpoint of $U_0U_m$, also lies on it. Then $P$ is collinear, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relax}(c)]
+Let $B=P\setminus L$, nonempty, and $y\in B$. The lines $yx$, $x\in P\cap L$, have $|P\cap L|$ distinct directions, none parallel to $L$. A rich line $M$ in such a direction is not $L$ and not parallel to it, so it holds at most one point of $L$ and at least two of $B$; its direction is a direction of $B$. Hence $|P\cap L|\le|\Dir(B)|\le\binom b2$.
+\end{proof}
+
+For example, $Y_{14}$ has a line with six points and eight points off it. Pseudo-examples also exist for $(n,N)=(9,9)$, $(10,10)$, $(12,12)$, $(13,13)$, $(15,15)$, $(18,18)$, $(20,20)$ and $(25,26)$, but not for $n=8$.
+
+\section{The computations}\label{sec:comp}
+
+\subsection{Rich sets with at most eleven points}
+
+\paragraph{Enumeration.} By Lemma~\ref{lem:allowable}, a rich set with $n$ points gives a path from the identity to the reversed permutation in which every move reverses disjoint blocks of increasing labels, at least one block has length at least $3$, and no move reverses everything. A depth-first search over permutations enumerates all such paths. The search is reduced by rotation: if $W$ is a sequence of $N$ moves, written as block patterns on positions, then $W$ followed by its mirror image (each block $(i,w)$ replaced by $(n-i-w,w)$) is periodic, and every window of length $N$ of this periodic word, and the reverse of every window, is the sequence of the same point set from another starting angle or with the opposite sense of rotation. The search keeps only sequences that are lexicographically least among these $4N$ words; every orbit keeps its least element, and the pruning rule used during the search (the first move is at most every later move and its mirror image) is necessary for minimality. Types are reduced to a canonical form by colour refinement followed by individualization of the first non-trivial cell, taking the least encoding over all leaves; a defect in this step could only produce duplicates. The counts, without the rotation reduction, are: for $n=7$ one type; for $n=8$ no sequence (the search exhausts $1653$ states); for $n=9$, $394$ sequences and $12$ types; for $n=10$, $147992$ sequences, $54560$ labelled configurations and $2423$ types; for $n=11$, $2.18327\times10^8$ sequences, of which $4087733$ remain with the reduction, and $2171104$ types.
+
+\paragraph{Realization.} For a type, three points not in one block are placed at $(0,0),(1,0),(0,1)$, and the others in a greedy order, each as the intersection of two known lines (a block with two placed points, or a placed point and a class of known direction), or, once, with a parameter on one known line, as in Lemma~\ref{lem:construct}. The unused collinearities and parallelisms are equations, and non-degeneracy is expressed by polynomials that must not vanish (the cross products of the directions of distinct classes and the denominators of the construction). As in Lemma~\ref{lem:construct}, every realization is a value of the parameter at which all equations vanish and no non-degeneracy polynomial does; every realization found is checked again from its coordinates.
+
+For $n\le10$ the computation is carried out in the field $\Q(t)$: a type is rejected when two classes or two lines through a point are forced to be parallel identically, when an equation without parameter is a nonzero constant, or when a Gr\"obner basis of the equations is $\{1\}$; for the other types the realizations are the real roots of the irreducible factors of the greatest common divisor of the numerators that divide no non-degeneracy polynomial. At $n=9$ and $n=10$ exactly one type survives, with one irreducible quadratic factor, whose roots lie in $\Q(\sqrt5)$ and $\Q(\sqrt2)$; the factor depends on the frame, and is for instance $t^2-t-1$ and $2t^2-4t+1$. This is the procedure of the second exact realizer; the first program for $n\le10$ decides the same types with Gr\"obner bases and a computer-algebra solver, with the same outcome.
+
+For $n=11$ we describe the realization step in the form of the second of two separately written computations (see below), whose rejection criteria we state as lemmas. A type is given by its blocks and its classes; a frame $(a,b,c)$ is chosen with $a,b$ on a block of size at least $3$ and $c$ off it, and $a,b,c$ are placed at $(0,0),(1,0),(0,1)$. The construction is a straight-line program over $\Z[T]$ that uses only integer constants, addition, subtraction and multiplication; every register is a polynomial with integer coefficients, and the program records a formal degree for it ($0$ for constants, $1$ for $T$, the maximum for sums, the sum for products), an upper bound for its degree. Points are homogeneous triples $(X,Y,W)$ and directions pairs $(d_x,d_y)$. The rules are: (R1) a class with two placed points $p,q$ on one of its blocks gets the direction $(X_qW_p-X_pW_q,\ Y_qW_p-Y_pW_q)$; (R2) an unplaced point lying on blocks of two different classes with known directions, each block containing a placed point, is placed at the intersection of the two lines, computed as a cross product; (R3) when neither applies, one parameter $u=u_n/u_d$ with $u_n=2T-5$, $u_d=7T+3$ is introduced, either for a point on a line of known direction $d$ through a placed point $p$, placed at $(X_pu_d+u_nW_pd_x,\ Y_pu_d+u_nW_pd_y,\ W_pu_d)$, or as the direction $(u_d,u_n)$ of a class without known direction. We write $u_\infty=2/7$ for the value of $u$ at $T=\infty$. For each class $k$, each block of $k$ and each pair $x,y$ on it, the \emph{equation} is $E=d'_xD_{k,y}-d'_yD_{k,x}$, where $d'$ is the direction of $xy$ given by (R1) and $D_k$ the direction of class $k$. Types for which every frame needs two or more parameters are treated separately.
+
+\begin{lemma}\label{lem:A}
+Let a realization be normalized on the frame. In the one-parameter case let $u^*$ be the value of its parameter, the affine coordinate of the point along its line or the slope of the direction; in the direction case the class is not that of the frame pair $(0,0),(0,1)$, whose direction is known from the start by (R1), so the true direction is not vertical and $u^*$ is finite. Suppose $u^*\ne u_\infty$ and let $t^*$ be the value of $T$ with $u(t^*)=u^*$. At $T=t^*$ every point register is a nonzero multiple of the corresponding point, with $W\ne0$, and every direction register a nonzero multiple of the corresponding direction. Hence every equation vanishes at $t^*$.
+\end{lemma}
+
+\begin{proof}
+By induction along the program. The frame is exact. (R1) gives $W_pW_q$ times the difference of two distinct points. In (R2) the two lines belong to different classes, so at a realization they are distinct and not parallel; their intersection is a finite point with $W=W_1W_2$ times the cross product of the two directions, which is nonzero, and it is the point placed, which lies on both lines. (R3) gives $u_d(t^*)\ne0$ times the true point or direction. An equation is then a nonzero multiple of the cross product of two parallel vectors.
+\end{proof}
+
+Arithmetic is modulo the prime $\ell=2^{61}-1$; reduction modulo $\ell$ is a ring homomorphism, so the program evaluated modulo $\ell$ gives the reductions of the integer registers. An equation is \emph{full} if its reduction modulo $\ell$ has degree equal to its formal degree. Equations vanishing identically modulo $\ell$ are discarded; the others are the \emph{kept} equations.
+
+\begin{lemma}\label{lem:R0}
+If the frame needs no parameter and some equation is nonzero modulo $\ell$, the type has no realization.
+\end{lemma}
+
+\begin{proof}
+The equation is an integer with nonzero reduction, hence nonzero, while it vanishes at a realization by Lemma~\ref{lem:A}.
+\end{proof}
+
+\begin{lemma}\label{lem:RB}
+Suppose the frame needs one parameter and some kept equation $E_i$ is full. Let $g$ be the greatest common divisor of the reductions modulo $\ell$ of the kept equations and $G$ that of the kept equations over $\Q$.
+\begin{enumerate}
+\item[(a)] If $g$ is constant, there is no realization with $u^*\ne u_\infty$.
+\item[(b)] $\deg g\ge\deg G$.
+\item[(c)] There is no realization with $u^*=u_\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since the reduction of $E_i$ has the formal degree, $E_i$ has exactly that degree and a leading coefficient prime to $\ell$. (a) A realization gives a common root $t^*$ of the kept equations (Lemma~\ref{lem:A}); as a root of $E_i$, $t^*$ is integral over the localization $\Z_{(\ell)}$, and reduction modulo a prime ideal above $\ell$ maps it to a common root of all reductions, so $g$ is not constant. (b) Take $G$ primitive in $\Z[T]$. By Gauss's lemma $G$ divides every kept equation in $\Z[T]$, so its leading coefficient divides that of $E_i$ and is prime to $\ell$; hence $G$ modulo $\ell$ has degree $\deg G$ and divides $g$. (c) Apart from the registers that compute $u_n$ and $u_d$ from $T$, every register is a homogeneous polynomial in $(u_n,u_d)$ with integer coefficients, of degree equal to its formal degree. Indeed, the registers formed before (R3) are integers; (R3) produces a point whose three coordinates, or a direction whose two coordinates, are homogeneous of degree $1$; and since the coordinates of each point, and those of each direction, formed so far are homogeneous of one degree, (R1), (R2) and the equations form sums and differences of products of equal degree. So $E_i=H_i(u_n,u_d)$ with $H_i$ homogeneous of degree $\nu$, the formal degree of $E_i$, and the coefficient of $T^\nu$ in $E_i$ is $H_i(2,7)$; it is nonzero, since $E_i$ is full. At a realization with $u^*=u_\infty$, the induction of Lemma~\ref{lem:A} with $(u_n,u_d)=(2,7)$ in place of $(u_n(t^*),u_d(t^*))$ shows that $H_i(2,7)=0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:RS}
+In the situation of Lemma~\ref{lem:RB}, suppose $g=\prod_j(T-r_j)^{e_j}$ over $\mathbb F_\ell$ with distinct $r_j$, each $r_j$ is the reduction of a rational number $c_j$, and $(T-c_j)^{e_j}$ divides every kept equation over $\Q$. Then $G=\prod_j(T-c_j)^{e_j}$ up to a constant, and every realization has $t^*\in\{c_j\}$.
+\end{lemma}
+
+\begin{proof}
+The product $C$ divides every kept equation, hence $G$, and $\deg C=\deg g\ge\deg G$ by Lemma~\ref{lem:RB}(b). The second statement follows from Lemma~\ref{lem:A} and Lemma~\ref{lem:RB}(c).
+\end{proof}
+
+The divisibility in Lemma~\ref{lem:RS} is checked exactly, by evaluating the program over $\Z$ on truncated Taylor series at $T=c_j+\epsilon$ modulo $\epsilon^{e_j}$, with denominators cleared by powers of the denominator of $c_j$. For each $c_j$ the program gives the only candidate configuration with that parameter; it is computed exactly in $\Q$ and rejected when some $W$ vanishes, two class directions are parallel, two points coincide, or some pair is not parallel to the direction of its class. If all candidates are rejected, the type has no realization.
+
+\begin{lemma}\label{lem:XS}
+Suppose some kept equation is full and let $d=\deg g$. Let $G_c$ be a monic polynomial of degree $d$ over $\Q$ such that every kept equation vanishes when the program is evaluated in $\Q[T]/(G_c)$. Then $G_c=G$ up to a constant.
+\end{lemma}
+
+\begin{proof}
+$G_c$ divides every kept equation, hence $G$, and $\deg G\le d$ by Lemma~\ref{lem:RB}(b).
+\end{proof}
+
+In the last case $G_c$ is obtained from the greatest common divisors modulo several primes by the Chinese remainder theorem and rational reconstruction, and verified as in Lemma~\ref{lem:XS}; up to four M\"obius substitutions are tried until some equation is full. Each replaces $u_n$ and $u_d$ by other linear polynomials in $T$ with integer coefficients, nonconstant $u_d$ and nonzero determinant, and Lemmas~\ref{lem:A}--\ref{lem:XS} hold for each of them with $u_\infty$ the value of $u$ at $T=\infty$ and the leading coefficients of $u_n$ and $u_d$ in place of $(2,7)$. The common roots of $G$ with the non-degeneracy polynomials (every $W$, the cross product of every two class directions, and for every pair the cross product of its direction with that of one other class) are removed by exact greatest common divisors, and the real roots of the rest are counted by Sturm's theorem. If there are none, the type has no realization, since by Lemmas~\ref{lem:A} and~\ref{lem:RB}(c) every realization has a parameter $t^*$ that is a real root of $G$ at which no non-degeneracy polynomial vanishes.
+
+Types for which every frame needs two parameters are decided exactly over $\Q(t_0,t_1,\dots)$: a type is rejected only when two class directions, or the direction of a pair and that of another class, are identically parallel, when an equation is a product of factors of non-degeneracy polynomials, or when a Gr\"obner basis of the equations, with these factors removed, is $\{1\}$; positive-dimensional solution sets are reported.
+
+The tally over the $2171104$ types is: $638215$ rejected by Lemma~\ref{lem:R0}; $144737$ by Lemma~\ref{lem:RB}(a) and~(c); $1379723$ by Lemma~\ref{lem:RS} with all candidates degenerate; $8346$ by Lemma~\ref{lem:XS} and a Sturm count $0$; $78$ multi-parameter types rejected exactly ($48$ because two class directions are identically equal or parallel, one because a pair is identically parallel to another class, $27$ because an equation is a product of non-degeneracy factors, two by a Gr\"obner basis $\{1\}$); and five types with realizations: four rigid ones, realized by $S_{11}$, $F(1/2)$, $F(2)$ together with $\bar F(2)$, and $C_{11}$, and one type with a one-dimensional realization space, the type of $F(1/3)$. Every realization was checked from its coordinates and identified by exact affine maps. As controls, the same program finds exactly $S_7$, $E_9$ and $E_{10}$ at $n=7,9,10$.
+
+\paragraph{Two computations.} The classification at $n=11$ was computed twice, by programs that share no code but follow the same method (a construction with one parameter, greatest common divisors modulo a prime, exact verification), each with its own enumeration and its own realizer. The second uses the rejection criteria proved above and exact decisions over $\Q(t_0,t_1,\dots)$ for its multi-parameter types; the first uses the analogous criteria, stated in its source, and Gr\"obner bases and a computer-algebra solver for its $49$ two-parameter types; they agree on the number of types and on the realizable types. The second enumeration uses a different reduction (it keeps only sequences whose first move has the largest block pattern) and finds $33464400$ sequences and the same $2171104$ types. The first realizer uses a different construction, with points as vectors of integer binary forms in a homogeneous parameter, the analogues of Lemmas~\ref{lem:RB} and~\ref{lem:RS} with the exact check done in $\Z[\epsilon]/(\epsilon^{e})$, and exact integer polynomial arithmetic with Sturm sequences for the remaining one-parameter types. In addition, $20000$ types drawn at random from the $2171036$ types other than the four rigid realizable ones and $64$ of the $79$ multi-parameter types were decided again exactly over $\Q$, all without realization. For $n\le10$ a second enumeration, written separately, produces the same numbers of sequences, labelled configurations and types, and a second exact realizer decides all $2423$ types at $n=10$ with exactly one realizable. For $n\le8$ a third enumeration, which does not use allowable sequences but shares its canonical form and its realizer with the second, lists all systems of rich lines and all partitions into parallel classes up to isomorphism: there are none for $n\le6$, six at $n=7$ of which only $S_7$ is realizable, and $79$ at $n=8$, none realizable; this check does not use Theorem~\ref{thm:ungar}.
+
+\subsection{Further computations}
+
+\paragraph{The family.} The fifteen collinear triples and $15$ directions of $F(s)$ over $\Q(\sqrt5)(s)$ used in the proof of Theorem~\ref{thm:family}(a), the extension statement of Theorem~\ref{thm:family}(d) and the count of $14$-direction members are exact computations over $\Q(\sqrt5)(s)$ and $\Q(\sqrt5)$.
+
+\paragraph{Tight designs.} Minimal tight designs for $k\le5$ were enumerated twice with a SAT solver, and for $k=6$ twice by depth-first search; the second enumeration for $k=6$ reaches every design once without symmetry reduction and agrees after counting orbits. Each class was decided by a Gr\"obner basis with the non-degeneracy condition imposed by an extra variable; for $k=6$ the restriction to sub-designs excludes all but four classes, which were decided by two different solvers.
+
+\paragraph{Rigid examples and polygonal sets.} The constructions and closing polynomials of Theorem~\ref{thm:rigid} were computed by two separate programs. The polygonal problem of Section~\ref{sec:polygonal} was encoded as a constraint satisfaction problem in which the richness condition appears word for word, and all solutions were enumerated until the solver proved that no further solution exists; one implementation covered $3\le m\le16$, the other, with exact arithmetic in $\Q(e^{i\pi/(2m)})$, $3\le m\le18$ and $m=20,24$. In the second, every solution was mapped onto one of the five sets by an exact affine map; the first compares affine invariants.
+
+\paragraph{Pseudo-examples.} The sequences $\Psi_m$ were built and checked against Lemma~\ref{lem:times} for $m\le41$, by two programs for $m\le21$; the further pseudo-examples of Section~\ref{sec:relax} were found by a constraint solver in the formulation of Lemma~\ref{lem:times}, and each was checked by a separate program that performs its moves and verifies that every move reverses consecutive increasing blocks, one of length at least $3$ and none of length $n$, and that the sequence ends at the reverse order.
+
+\paragraph{Formalization.} In Lean~4 \cite{Lean} with Mathlib \cite{Mathlib}, without unproved steps, we proved the following: the first two sentences of Theorem~\ref{thm:family}(a), for every real $\phi$ with $\phi^2=\phi+1$ and every admissible $s$, together with the parallelisms of the ten pairs of $F_\phi(s)$ on no rich line; that point sets affinely equivalent to $S_7$, $E_9$, $E_{10}$, $S_{11}$, $F(1/2)$, $E_{12}$, $X_{12}$, $X_{13}$ and $Y_{14}$ (coordinates in the supplementary material) have the stated numbers of distinct points and are rich; the same for $C_{11}$ at every real root of $a^3+2a^2+3a+1$, together with the existence of such a root; Lemma~\ref{lem:collin}, for arbitrary nonzero scalars in place of $1$ and $\lambda$; Lemma~\ref{lem:ext1}; the invariance and finiteness of $\Rat(X)$ and the first half of Theorem~\ref{thm:family}(c); Theorem~\ref{thm:relax}(c), in the form $|P\cap L|\le|\Dir(B)|\le\binom b2$ of its proof; and Theorem~\ref{thm:le6} for sets of at most $4$ points. The classification and non-existence results are not formalized (Theorems~\ref{thm:small}, \ref{thm:tight} and~\ref{thm:polygonal}, Theorem~\ref{thm:family}(b) and~(d), the uniqueness statements of Theorem~\ref{thm:rigid}, Theorem~\ref{thm:relax}(a) and~(b), Theorem~\ref{thm:le6} beyond four points, and Theorems~\ref{thm:seven} and~\ref{thm:eight}), nor are the last sentence of Theorem~\ref{thm:family}(a), the second half of Theorem~\ref{thm:family}(c), and the identity of the Lean point lists with the named sets up to affine maps.
+
+\section{Open questions}\label{sec:open}
+
+\begin{enumerate}
+\item Is the size of a rich set bounded? The largest known has $14$ points. By Theorem~\ref{thm:relax}, a bound must use more than the allowable sequence.
+\item Classify the rich sets with $12$ points. The known ones are $E_{12}$ and $X_{12}$; the enumeration of Section~\ref{sec:comp} does not reach $n=12$.
+\item Which number fields are fields $K(P)$ of rigid rich sets? So far $\Q$, $\Q(\sqrt2)$, $\Q(\sqrt3)$, $\Q(\sqrt5)$ and the cubic field of discriminant $-23$ occur. Is every rich set outside $\cF$ rigid?
+\item Is every polygonal rich set affinely one of $S_7$, $E_9$, $S_{11}$, $X_{12}$, $X_{13}$, for every $m$?
+\item Is there a tight set $\{O\}\cup Q\cup\lambda Q$ with no two vectors of $Q$ parallel and $|Q|\ge7$?
+\end{enumerate}
+
+\section*{Acknowledgements}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of generative AI use}
+Bal\'azs Pej\'o, working with Claude Opus, found the results of this paper. Claude Opus wrote the arguments, the programs and the text, and Claude Fable and Claude Mythos checked them. The author takes full responsibility for the content of the published article.
+
+\section*{Data availability statement}
+The supplementary material contains the programs and data for the computations of Section~\ref{sec:comp} and for further checks: the enumerations of allowable sequences and types for $n\le11$ with both realizers and their lists of the types not rejected, the computations for the family $\cF$ and its extensions, the enumerations and decisions of tight designs for $k\le6$, the constructions of the rigid examples, the polygonal searches, exact checks of the incidence structure in the proof of Theorem~\ref{thm:eight}, of Proposition~\ref{prop:design} and of Lemma~\ref{lem:conj}, the construction of $\Psi_m$ and the further pseudo-examples, and the Lean formalization. The type lists for $n=11$, several hundred megabytes, are not included; the enumeration programs regenerate them.
+
+{\small\begin{thebibliography}{99}
+\bibitem{FH23} S. Fern\'andez-Merchant and R. H\"am\"al\"ainen, Direction-critical configurations in noncentral general position, \emph{Thai J. Math.} \textbf{21}(4) (2023), 937--956. arXiv:2210.12465.
+\bibitem{GAP24} Problem proposals, 5th GAPCOMB Workshop, 9--12 July 2024, Montserrat, Catalunya, Spain, \url{https://requile.github.io/open_problems_booklet.pdf}. Problems~16 (communicated by T. Naia) and~27 (communicated by O. Serra).
+\bibitem{GP80} J.~E. Goodman and R. Pollack, On the combinatorial classification of nondegenerate configurations in the plane, \emph{J. Combin. Theory Ser. A} \textbf{29} (1980), 220--235.
+\bibitem{GP84} J.~E. Goodman and R. Pollack, Semispaces of configurations, cell complexes of arrangements, \emph{J. Combin. Theory Ser. A} \textbf{37} (1984), 257--293.
+\bibitem{Jam84} R.~E. Jamison, Structure of slope-critical configurations, \emph{Geom. Dedicata} \textbf{16} (1984), 249--277.
+\bibitem{JH83} R.~E. Jamison and D. Hill, A catalogue of sporadic slope-critical configurations, \emph{Congr. Numer.} \textbf{40} (1983), 101--125.
+\bibitem{Lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in: \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381. \url{https://doi.org/10.1145/3372885.3373824}.
+\bibitem{Pil20} C. Pilatte, On the sets of $n$ points forming $n+1$ directions, \emph{Electron. J. Combin.} \textbf{27}(1) (2020), P1.24. arXiv:1811.01055.
+\bibitem{Sco70} P.~R. Scott, On the sets of directions determined by $n$ points, \emph{Amer. Math. Monthly} \textbf{77} (1970), 502--505.
+\bibitem{Ung82} P. Ungar, $2N$ noncollinear points determine at least $2N$ directions, \emph{J. Combin. Theory Ser. A} \textbf{33} (1982), 343--347.
+\end{thebibliography}}
+
+\end{document}
