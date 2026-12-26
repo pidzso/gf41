@@ -73,7 +73,7 @@ lemma sqrt_lin_ne {r d a b : ℝ} (hr : r ^ 2 = d) (h : a ^ 2 - d * b ^ 2 ≠ 0)
 lemma par_symm {u v : ℝ × ℝ} (h : par u v) : par v u := by
   unfold par at *; linarith
 
-/-! ## Theorem F
+/-! ## Theorem B(a)
 
 `φ` is any real with `φ ^ 2 = φ + 1` (the golden ratio or its conjugate), `τ = -1/φ ^ 2 = φ - 2`.
 The eleven points `p0, ..., p10` of the closed form `F(s) = {O} + Q(s) + (-φ ^ 2) Q(s)`,
@@ -1677,7 +1677,7 @@ lemma F_noncol (φ s : ℝ) : ¬ par (Fpt φ s 4 - Fpt φ s 0) (Fpt φ s 7 - Fpt
   simp only [par, Fpt, Matrix.cons_val, Prod.fst_sub, Prod.snd_sub]
   norm_num
 
-/-- **Theorem F.** For `φ ^ 2 = φ + 1` and `s ∉ {0, 1, φ ^ 2, -φ}`, the eleven points of `F(s)` are
+/-- **Theorem B(a).** For `φ ^ 2 = φ + 1` and `s ∉ {0, 1, φ ^ 2, -φ}`, the eleven points of `F(s)` are
 distinct (the set has 11 elements) and the set has the parallel-triples property (which includes
 "not all on one line"). -/
 theorem theoremF (φ s : ℝ) (hφ : φ ^ 2 = φ + 1) (h0 : s ≠ 0) (h1 : s ≠ 1) (h2 : s ≠ φ ^ 2)
@@ -1950,7 +1950,7 @@ lemma golden_sq : ((1 + Real.sqrt 5) / 2) ^ 2 = (1 + Real.sqrt 5) / 2 + 1 := by
   have h5 := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
   linear_combination h5 / 4
 
-/-- **Theorem F** for the golden ratio `φ = (1 + √5)/2`, with no hypothesis on `φ` left open. -/
+/-- **Theorem B(a)** for the golden ratio `φ = (1 + √5)/2`, with no hypothesis on `φ` left open. -/
 theorem theoremF_golden (s : ℝ) (h0 : s ≠ 0) (h1 : s ≠ 1) (h2 : s ≠ ((1 + Real.sqrt 5) / 2) ^ 2)
     (h3 : s ≠ -((1 + Real.sqrt 5) / 2)) :
     (Finset.univ.image (Fpt ((1 + Real.sqrt 5) / 2) s)).card = 11 ∧

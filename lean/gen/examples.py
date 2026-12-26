@@ -118,7 +118,7 @@ def F_half_ext():
     for (a, b), (c, d) in itertools.combinations(lines, 2):
         X = intersect(a, b, c, d)
         if X is not None and X not in P: cand.add(X)
-    # Lemma 3: an extension point lies on two spanned-direction lines; closure points suffice for a candidate list
+    # Lemma 2.4: an extension point lies on two spanned-direction lines; closure points suffice for a candidate list
     ext = [x for x in cand if has_property(P + [x])]
     return P, ext
 

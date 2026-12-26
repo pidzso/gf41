@@ -6,10 +6,10 @@ import Mathlib
 Written by hand. `par` and `HasProperty` are copied verbatim from the other files of this folder
 (this file compiles on its own with `import Mathlib` only).
 
-* `propC_card_le`, `dirs_card_le`, `propC_total`: Proposition C (Theorem F(c) of the paper, in the form of its proof).
-* `collinear_scaled_iff`: Lemma 2.2 (Lemma 4.2 of the paper; the shape `{O} + Q + λ Q`), for arbitrary
+* `propC_card_le`, `dirs_card_le`, `propC_total`: Theorem F(c), in the form of its proof.
+* `collinear_scaled_iff`: Lemma 4.2 (the shape `{O} + Q + λ Q`), for arbitrary
   nonzero real scalars.
-* `hasProperty_insert_iff`: Lemma 3 (Lemma 2.4 of the paper; adding one point).
+* `hasProperty_insert_iff`: Lemma 2.4 (adding one point).
 -/
 
 namespace GF41
@@ -92,9 +92,9 @@ theorem dirs_card_le (B : Finset (ℝ × ℝ)) : (dirs B).card ≤ B.card.choose
     _ ≤ (B.offDiag.image Sym2.mk.uncurry).card := Finset.card_image_le
     _ = B.card.choose 2 := Sym2.card_image_offDiag B
 
-/-! ## Proposition C -/
+/-! ## Theorem F(c) -/
 
-/-- **Proposition C.** Let `P` have the property and let `L` be the line through `p0` with direction
+/-- **Theorem F(c).** Let `P` have the property and let `L` be the line through `p0` with direction
 `v ≠ 0`. Then the number of points of `P` on `L` is at most the number of directions determined
 by the points of `P` off `L`. -/
 theorem propC_card_le (P : Finset (ℝ × ℝ)) (hP : HasProperty P) (p0 v : ℝ × ℝ) (hv : v ≠ 0) :
@@ -150,7 +150,7 @@ theorem propC_card_le (P : Finset (ℝ × ℝ)) (hP : HasProperty P) (p0 v : ℝ
     exact off x hx.2 (par_trans (sub_ne_zero.mpr (Ne.symm hne)) (onL_sub x x' hx.2 hx'.2)
       (par_symm h1))
 
-/-- **Proposition C, total count.** With `b` the number of points of `P` off a line `L`,
+/-- **Theorem F(c), total count.** With `b` the number of points of `P` off a line `L`,
 `|P| ≤ b + b (b - 1) / 2`. -/
 theorem propC_total (P : Finset (ℝ × ℝ)) (hP : HasProperty P) (p0 v : ℝ × ℝ) (hv : v ≠ 0) :
     (P.filter (fun x => par v (x - p0))).card ≤
@@ -162,7 +162,7 @@ theorem propC_total (P : Finset (ℝ × ℝ)) (hP : HasProperty P) (p0 v : ℝ �
   have h2 := Finset.card_filter_add_card_filter_not (s := P) (p := fun x => par v (x - p0))
   omega
 
-/-! ## Lemma 2.2: collinearity in the shape `{O} + Q + λ Q` -/
+/-! ## Lemma 4.2: collinearity in the shape `{O} + Q + λ Q` -/
 
 /-- The 2x2 determinant `det(u, v)`. -/
 def det2 (u v : ℝ × ℝ) : ℝ := u.1 * v.2 - u.2 * v.1
@@ -184,7 +184,7 @@ theorem collinear_scaled_iff (qi qj qk : ℝ × ℝ) (si sj sk : ℝ) (hi : si �
   · intro h; exact (mul_eq_zero.mp h).resolve_left (mul_ne_zero (mul_ne_zero hi hj) hk)
   · intro h; rw [h, mul_zero]
 
-/-! ## Lemma 3: adding one point -/
+/-! ## Lemma 2.4: adding one point -/
 
 /-- `d` is a direction of `X`: parallel to `b - a` for two distinct points `a, b` of `X`. -/
 def IsDir (X : Finset (ℝ × ℝ)) (d : ℝ × ℝ) : Prop := ∃ a ∈ X, ∃ b ∈ X, a ≠ b ∧ par (b - a) d

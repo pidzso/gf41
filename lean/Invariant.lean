@@ -117,7 +117,7 @@ lemma card_Fset_le (φ s : ℝ) : (Fset φ s).card ≤ 11 := by
   unfold Fset
   exact (Finset.card_image_le).trans (by simp)
 
-/-- **Theorem 2, finite part.** For any `t`, the parameters `s ∉ {0, 1}` with `F(s)` affinely
+/-- **Theorem B(c), finite part.** For any `t`, the parameters `s ∉ {0, 1}` with `F(s)` affinely
 equivalent to `F(t)` all lie in `R(F(t))`, a finite set of at most `1331` numbers. -/
 theorem class_params_finite (φ t : ℝ) :
     {s | s ≠ 0 ∧ s ≠ 1 ∧ AffEquiv (Fset φ s) (Fset φ t)} ⊆ ratioSet (Fset φ t) ∧
@@ -130,7 +130,7 @@ theorem class_params_finite (φ t : ℝ) :
       _ ≤ 11 ^ 3 := Nat.pow_le_pow_left (card_Fset_le φ t) 3
       _ = 1331 := by norm_num
 
-/-- **Theorem 2, uncountability.** For every countable set `T` of parameters there is an admissible
+/-- **Theorem B(c), uncountability.** For every countable set `T` of parameters there is an admissible
 `s` (outside `{0, 1, φ ^ 2, -φ}`) such that `F(s)` is affinely equivalent to no `F(t)`, `t ∈ T`.
 So the sets `F(s)` (examples by `theoremF`) fall into uncountably many affine classes. -/
 theorem uncountably_many_classes (φ : ℝ) (T : Set ℝ) (hT : T.Countable) :

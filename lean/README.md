@@ -2,7 +2,7 @@
 
 The six files in this folder are independent Lean 4 files that import Mathlib only. They contain no `sorry`, `admit`, `native_decide`, `axiom`, `unsafe` or `implemented_by`, and every `#print axioms` line they print lists only `propext`, `Classical.choice` and `Quot.sound`. Statement numbers refer to the paper (`gf41.tex`).
 
-This README is ASCII: R stands for the reals, phi for the Lean variable named by the Greek letter phi, `!=` for not-equal, `sqrt` for `Real.sqrt`, and `exists`, `forall`, `in`, `and`, `not` for the logical symbols. The labels in the Lean comments and theorem names follow the paper with these exceptions: `E11p` (E11' in comments) is F(1/2), the points of F(s) are numbered p0..p10 (p0 = O), "Theorem F" in TheoremF.lean is Theorem B(a) of the paper, "Theorem 2" in Invariant.lean is Theorem B(c), "Proposition C" in Structure.lean is Theorem F(c), "Lemma 2.2" is Lemma 4.2, "Lemma 3" or "the one-point lemma" is Lemma 2.4.
+This README is ASCII: R stands for the reals, phi for the Lean variable named by the Greek letter phi, `!=` for not-equal, `sqrt` for `Real.sqrt`, and `exists`, `forall`, `in`, `and`, `not` for the logical symbols. The labels in the Lean comments and theorem names follow the paper with these exceptions: `E11p` (E11' in comments) is F(1/2), the points of F(s) are numbered p0..p10 (p0 = O), the file name TheoremF.lean and the names `theoremF...` stand for Theorem B(a) of the paper (F for the family), the names `propC_...` for Theorem F(c), and "the one-point lemma" is Lemma 2.4.
 
 ## The definition
 
